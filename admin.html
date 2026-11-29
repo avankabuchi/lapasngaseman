@@ -61,8 +61,8 @@
       </section>
       <section class="tab-view" id="tab-news">
         <div class="page-intro"><div><span class="eyebrow">PUBLIKASI</span><h2>Kelola Berita</h2><p>Tambahkan berita baru atau perbarui berita yang sudah ada.</p></div><button id="newNewsShortcut" class="btn gold" type="button">＋ Berita Baru</button></div>
-        <div class="panel"><div class="row between"><div><h2 id="formHeading">Tambah Berita Baru</h2><p class="muted">Berita yang berstatus “Dipublikasikan” akan tampil otomatis di halaman Beranda dan Berita.</p></div><button id="resetForm" class="btn light">Berita Baru</button></div><form id="newsForm"><input type="hidden" id="newsId"><p class="muted">Alur cepat: isi judul, kategori, tanggal, ringkasan, pilih foto (opsional), lalu pilih “Publikasikan” atau simpan sebagai draf.</p><div class="field"><label>Judul berita *</label><input id="title" maxlength="180" required placeholder="Contoh: Lapas Ngaseman Gelar Kegiatan Pembinaan..."></div><div class="grid"><div class="field"><label>Kategori *</label><input id="category" maxlength="60" required placeholder="Kegiatan, Pembinaan, Layanan..."></div><div class="field"><label>Tanggal publikasi *</label><input id="publishedAt" type="date" required></div></div><div class="field"><label>Ringkasan berita *</label><textarea id="summary" maxlength="500" required placeholder="Ringkasan singkat yang tampil pada kartu berita."></textarea></div><div class="field"><label>Isi berita lengkap</label><textarea id="body" placeholder="Tuliskan isi berita. Paragraf dipisahkan dengan baris baru."></textarea></div><div class="grid"><div class="field"><label>Foto berita</label><div class="upload-box" id="imageDropzone"><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="upload-icon">↑</div><strong>Tarik foto ke sini atau pilih dari perangkat</strong><p>Foto JPEG, PNG, atau WebP. Foto akan diperkecil otomatis agar unggahan lebih cepat.</p><button class="btn light" id="chooseImage" type="button">Pilih Foto</button></div><div class="upload-progress hidden" id="uploadProgressWrap"><progress id="uploadProgress" max="100" value="0"></progress><small id="uploadProgressLabel">Menyiapkan foto…</small></div><img id="imagePreview" class="preview hidden" alt="Pratinjau foto berita"><label style="margin-top:14px">Kredit foto (opsional)</label><input id="photoCredit" maxlength="120" placeholder="Sumber foto / dokumentasi"></div><div class="field"><label>Foto dari tautan (opsional)</label><input id="imageUrlInput" type="url" placeholder="Tempel alamat gambar https://..."><p class="muted">Gunakan ini bila foto tersimpan di situs lain. Foto yang diunggah melalui tombol di samping lebih mudah dikelola dan ditampilkan stabil.</p><label style="margin-top:14px">URL artikel sumber (opsional)</label><input id="sourceUrl" type="url" placeholder="https://contoh-situs-berita.go.id/artikel"><button class="btn light" type="button" id="fetchSourceImage" style="margin-top:9px;width:100%">Cari Foto dari Artikel</button><p class="muted">Jika situs menyediakan foto utama, CMS akan menambahkannya ke pratinjau.</p></div></div><div class="grid"><div class="field"><label>Teks alternatif foto</label><input id="imageAlt" maxlength="160" placeholder="Deskripsi singkat foto"></div><div class="field"><label>Status</label><select id="status"><option value="draft">Simpan sebagai draf</option><option value="published">Publikasikan</option></select></div></div><div class="row"><button class="btn gold" type="submit" id="saveBtn">Simpan Berita</button><button class="btn light" type="button" id="cancelEdit">Batal</button></div></form></div>
-        <div class="panel news-list-panel"><div class="row between"><div><h2>Daftar Berita</h2><p class="muted">Kelola berita dari seluruh petugas admin. Status dapat diubah langsung tanpa membuka formulir.</p></div><div class="row"><button class="btn gold" id="newNewsFromList" type="button">+ Berita Baru</button><button class="btn light" id="refresh" type="button">Muat Ulang</button></div></div><div class="field"><input id="newsSearch" type="search" placeholder="Cari judul atau kategori berita…"></div><div id="newsList" class="muted">Memuat daftar berita…</div></div>
+        <div class="panel"><div class="row between"><div><h2 id="formHeading">Tambah Berita Baru</h2><p class="muted">Berita yang berstatus “Dipublikasikan” akan tampil otomatis di halaman Beranda dan Berita.</p></div><button id="resetForm" class="btn light">Berita Baru</button></div><form id="newsForm"><input type="hidden" id="newsId"><div class="field"><label>Judul berita *</label><input id="title" maxlength="180" required placeholder="Contoh: Lapas Ngaseman Gelar Kegiatan Pembinaan..."></div><div class="grid"><div class="field"><label>Kategori *</label><input id="category" maxlength="60" required placeholder="Kegiatan, Pembinaan, Layanan..."></div><div class="field"><label>Tanggal publikasi *</label><input id="publishedAt" type="date" required></div></div><div class="field"><label>Ringkasan berita *</label><textarea id="summary" maxlength="500" required placeholder="Ringkasan singkat yang tampil pada kartu berita."></textarea></div><div class="field"><label>Isi berita lengkap</label><textarea id="body" placeholder="Tuliskan isi berita. Paragraf dipisahkan dengan baris baru."></textarea></div><div class="grid"><div class="field"><label>Foto berita</label><div class="upload-box" id="imageDropzone"><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="upload-icon">↑</div><strong>Tarik foto ke sini atau pilih dari perangkat</strong><p>Foto JPEG, PNG, atau WebP. Foto akan diperkecil otomatis agar unggahan lebih cepat.</p><button class="btn light" id="chooseImage" type="button">Pilih Foto</button></div><div class="upload-progress hidden" id="uploadProgressWrap"><progress id="uploadProgress" max="100" value="0"></progress><small id="uploadProgressLabel">Menyiapkan foto…</small></div><img id="imagePreview" class="preview hidden" alt="Pratinjau foto berita"><label style="margin-top:14px">Kredit foto (opsional)</label><input id="photoCredit" maxlength="120" placeholder="Sumber foto / dokumentasi"></div><div class="field"><label>Foto dari tautan (opsional)</label><input id="imageUrlInput" type="url" placeholder="Tempel alamat gambar https://..."><p class="muted">Gunakan ini bila foto tersimpan di situs lain. Foto yang diunggah melalui tombol di samping lebih mudah dikelola dan ditampilkan stabil.</p><label style="margin-top:14px">URL artikel sumber (opsional)</label><input id="sourceUrl" type="url" placeholder="https://contoh-situs-berita.go.id/artikel"><button class="btn light" type="button" id="fetchSourceImage" style="margin-top:9px;width:100%">Cari Foto dari Artikel</button><p class="muted">Jika situs menyediakan foto utama, CMS akan menambahkannya ke pratinjau.</p></div></div><div class="grid"><div class="field"><label>Teks alternatif foto</label><input id="imageAlt" maxlength="160" placeholder="Deskripsi singkat foto"></div><div class="field"><label>Status</label><select id="status"><option value="draft">Simpan sebagai draf</option><option value="published">Publikasikan</option></select></div></div><div class="row"><button class="btn gold" type="submit" id="saveBtn">Simpan Berita</button><button class="btn light" type="button" id="cancelEdit">Batal</button></div></form></div>
+        <div class="panel news-list-panel"><div class="row between"><div><h2>Daftar Berita</h2><p class="muted">Kelola berita yang sudah dibuat oleh seluruh petugas admin.</p></div><button class="btn light" id="refresh">Muat Ulang</button></div><div class="field"><input id="newsSearch" type="search" placeholder="Cari judul atau kategori berita…"></div><div id="newsList" class="muted">Memuat daftar berita…</div></div>
       </section>
       <section class="tab-view" id="tab-content">
         <div class="page-intro"><div><span class="eyebrow">PENGELOLAAN HALAMAN</span><h2>Konten Website</h2><p>Perbarui informasi yang ditampilkan pada halaman publik.</p></div></div>
@@ -88,11 +88,8 @@ let currentUser=null,currentImagePath='',currentImageUrl='',pendingImagePath='',
 
 function message(text,type=''){notice.textContent=text;notice.className='status '+type;}
 function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
-function asDate(value){const d=value?.toDate?value.toDate():(value instanceof Date?value:new Date(value||Date.now()));return Number.isNaN(d.getTime())?new Date():d;}
-function dateInput(value){const d=asDate(value);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
-function dateLabel(value){return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(asDate(value));}
-function isPublished(item){const status=String(item.status||'').trim().toLowerCase();return ['published','publish','published_live','terbit','tayang'].includes(status)||item.isPublished===true;}
-function millis(value){if(value?.toMillis)return value.toMillis();if(value?.toDate)return value.toDate().getTime();const n=Date.parse(value||'');return Number.isFinite(n)?n:0;}
+function dateInput(value){const d=value?.toDate?value.toDate():new Date(value||Date.now());return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+function dateLabel(value){return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(value?.toDate?value.toDate():new Date(value||Date.now()));}
 function showLogin(){
   $('loginPanel').classList.remove('hidden');
   $('appPanel').classList.add('hidden');
@@ -160,44 +157,16 @@ async function enterAdmin(user){
 }
 
 async function refreshList(){
-  const box=$('newsList');box.innerHTML='<p class="muted">Memuat daftar berita…</p>';
+  const box=$('newsList');box.textContent='Memuat daftar berita…';
   try{
-    const snap=await Promise.race([
-      getDocs(collection(db,'news')),
-      new Promise((_,reject)=>setTimeout(()=>reject(new Error('Waktu tunggu habis. Periksa koneksi internet dan Firestore Rules.')),15000))
-    ]);
-    const items=snap.docs.map(d=>({id:d.id,...d.data()}))
-      .sort((a,b)=>millis(b.updatedAt||b.createdAt||b.publishedAt)-millis(a.updatedAt||a.createdAt||a.publishedAt));
-    $('statTotal').textContent=items.length;
-    $('statPublished').textContent=items.filter(isPublished).length;
-    $('statDraft').textContent=items.length-items.filter(isPublished).length;
-    if(!items.length){box.textContent='Belum ada berita. Klik “Tambah Berita Baru” untuk membuat berita pertama.';return;}
-    box.innerHTML=items.map(n=>{
-      const live=isPublished(n);
-      return `<article class="newsrow"><img src="${escapeHtml(n.imageUrl||'')}" alt="" loading="lazy"><div><h3>${escapeHtml(n.title||'Tanpa judul')}</h3><p>${escapeHtml(n.category||'Tanpa kategori')} · ${dateLabel(n.publishedAt||n.createdAt)} · <span class="pill ${live?'':'draft'}">${live?'Dipublikasikan':'Draf'}</span></p></div><div class="actions row"><button class="btn light" data-edit="${escapeHtml(n.id)}" type="button">Edit</button><button class="btn light" data-toggle-status="${escapeHtml(n.id)}" data-next-status="${live?'draft':'published'}" type="button">${live?'Jadikan Draf':'Publikasikan'}</button><button class="btn red" data-delete="${escapeHtml(n.id)}" type="button">Hapus</button></div></article>`;
-    }).join('');
+    const snap=await getDocs(collection(db,'news'));
+    const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt?.toMillis?.()||b.createdAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||a.createdAt?.toMillis?.()||0));
+    $('statTotal').textContent=items.length;$('statPublished').textContent=items.filter(n=>n.status==='published').length;$('statDraft').textContent=items.filter(n=>n.status!=='published').length;
+    if(!items.length){$('statTotal').textContent='0';$('statPublished').textContent='0';$('statDraft').textContent='0';box.textContent='Belum ada berita.';return;}
+    box.innerHTML=items.map(n=>`<article class="newsrow"><img src="${escapeHtml(n.imageUrl||'')}" alt=""><div><h3>${escapeHtml(n.title||'Tanpa judul')}</h3><p>${escapeHtml(n.category||'')} · ${dateLabel(n.publishedAt)} · <span class="pill ${n.status==='published'?'':'draft'}">${n.status==='published'?'Dipublikasikan':'Draf'}</span></p></div><div class="actions row"><button class="btn light" data-edit="${escapeHtml(n.id)}">Edit</button><button class="btn red" data-delete="${escapeHtml(n.id)}">Hapus</button></div></article>`).join('');
     box.querySelectorAll('[data-edit]').forEach(button=>button.onclick=()=>editNews(button.dataset.edit));
     box.querySelectorAll('[data-delete]').forEach(button=>button.onclick=()=>removeNews(button.dataset.delete));
-    box.querySelectorAll('[data-toggle-status]').forEach(button=>button.onclick=()=>changeNewsStatus(button.dataset.toggleStatus,button.dataset.nextStatus));
-    const search=$('newsSearch')?.value.trim().toLocaleLowerCase('id')||'';
-    box.querySelectorAll('.newsrow').forEach(row=>row.classList.toggle('hidden',search&&!row.textContent.toLocaleLowerCase('id').includes(search)));
-  }catch(error){
-    console.error('Gagal memuat daftar berita:',error);
-    box.innerHTML=`<div class="status error">Daftar berita gagal dimuat: ${escapeHtml(firebaseError(error))}<br><button class="btn light" id="retryAdminNews" type="button">Coba Lagi</button></div>`;
-    $('retryAdminNews')?.addEventListener('click',refreshList);
-  }
-}
-async function changeNewsStatus(id,status){
-  const button=document.querySelector(`[data-toggle-status="${CSS.escape(id)}"]`);
-  if(button)button.disabled=true;
-  try{
-    await updateDoc(doc(db,'news',id),{status,updatedAt:serverTimestamp(),updatedBy:currentUser?.uid||''});
-    message(status==='published'?'Berita berhasil dipublikasikan.':'Berita dipindahkan ke draf.','ok');
-    await refreshList();
-  }catch(error){
-    console.error(error);message('Status berita gagal diperbarui: '+firebaseError(error),'error');
-    if(button)button.disabled=false;
-  }
+  }catch(error){console.error(error);box.textContent='Gagal memuat daftar berita: '+firebaseError(error);}
 }
 async function editNews(id){
   if(uploadInProgress){message('Tunggu sampai unggahan foto selesai sebelum membuka berita lain.','error');return;}
@@ -523,10 +492,9 @@ function openAdminTab(name){
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>openAdminTab(b.dataset.tab)));
 document.querySelectorAll('[data-go-tab]').forEach(b=>b.addEventListener('click',()=>openAdminTab(b.dataset.goTab)));
 $('newNewsShortcut')?.addEventListener('click',()=>{reset();$('newsForm').scrollIntoView({behavior:'smooth',block:'start'});});
-$('newNewsFromList')?.addEventListener('click',()=>{reset();$('newsForm').scrollIntoView({behavior:'smooth',block:'start'});$('title').focus();});
 $('newsSearch')?.addEventListener('input',()=>{
   const q=$('newsSearch').value.trim().toLocaleLowerCase('id');
-  $('newsList').querySelectorAll('.newsrow').forEach(row=>row.classList.toggle('hidden',!!q&&!row.textContent.toLocaleLowerCase('id').includes(q)));
+  $('newsList').querySelectorAll('.newsrow').forEach(row=>row.classList.toggle('hidden',!row.textContent.toLocaleLowerCase('id').includes(q)));
 });
 
 if(!isFirebaseConfigured||!auth||!db||!storage){

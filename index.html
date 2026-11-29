@@ -24,7 +24,6 @@ main{min-height:70vh}.page{display:none}.page.active{display:block;animation:ent
 @media(max-width:980px){.nav{display:none;position:absolute;left:0;right:0;top:100%;background:white;padding:10px 20px 18px;border-top:1px solid var(--line);box-shadow:0 12px 20px #102e2615;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav button{text-align:left}.nav .contact{margin:5px 0}.hamb{display:block;margin-left:auto}.quick-grid{grid-template-columns:repeat(2,1fr)}.quick:nth-child(2){border-right:0}.quick:nth-child(-n+2){border-bottom:1px solid var(--line)}.news-grid{grid-template-columns:1fr 1fr}.news-card.feature{grid-column:span 2}.band-grid{grid-template-columns:1fr 1fr}.band-grid>div:first-child{grid-column:span 2}.content-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.utility .wrap{padding:7px 16px}.utility .wrap span:last-child{display:none}.head{padding:10px 16px;gap:8px}.brand{min-width:0;gap:7px}.brand img{width:36px;height:36px}.brand img:nth-child(2){width:34px;height:34px}.brand .name{font-size:10px}.brand small{font-size:7px}.container{padding:0 17px}.hero{min-height:570px;background-position:58% center}.hero-content{padding:58px 20px}.hero h1{font-size:37px}.hero p{font-size:13px}.hero-meta{gap:13px;margin-top:32px}.meta-item strong{font-size:12px}.meta-item span{font-size:9px}.quick-grid{gap:0}.quick{padding:14px 12px;min-height:116px}.quick span{font-size:10px}.section{padding:48px 0}.section-head{display:block}.section-head p{margin-top:10px}.news-grid{grid-template-columns:1fr}.news-card.feature{grid-column:auto}.news-card.feature img,.news-card img{height:205px}.split{grid-template-columns:1fr;gap:22px}.photo-panel img{height:270px}.copy h2{font-size:28px}.feature-list{gap:0}.band-grid{grid-template-columns:1fr 1fr;gap:18px}.band-grid>div:first-child{grid-column:span 2}.stat strong{font-size:25px}.page-banner{padding:40px 0}.page-banner h1{font-size:31px}.content-grid,.gallery,.contact-grid{grid-template-columns:1fr}.gallery img{height:215px}.org-branches,.org-sections{grid-template-columns:1fr}.org-line{height:20px}.org-top{min-width:0;width:100%}.foot-grid{grid-template-columns:1fr;gap:10px}.copyright{display:block}.copyright span{display:block;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-.news-retry{margin-top:10px;padding:9px 15px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}.news-loading{padding:18px 0;text-align:center}
 </style>
 
 <style>
@@ -161,50 +160,7 @@ async function applySiteContent(){
   }catch(error){console.warn('Konten website belum dapat diperbarui dari CMS:',error);}
 }
 
-function newsDateValue(value){
-  if(value?.toMillis)return value.toMillis();
-  if(value?.toDate)return value.toDate().getTime();
-  const parsed=Date.parse(value||'');
-  return Number.isFinite(parsed)?parsed:0;
-}
-function isPublishedNews(item){
-  const status=String(item.status||'').trim().toLowerCase();
-  return ['published','publish','published_live','terbit','tayang'].includes(status) || item.isPublished===true;
-}
-function newsMessage(target,html){
-  if(target)target.innerHTML=html;
-}
-async function loadNews(){
-  const loading='<p class="news-loading" role="status">Memuat berita terbaru…</p>';
-  newsMessage(homeList,loading);newsMessage(allList,loading);
-  if(!isFirebaseConfigured||!db){
-    const msg='<p class="news-loading">Berita belum dapat dimuat karena koneksi CMS belum dikonfigurasi.</p>';
-    newsMessage(homeList,msg);newsMessage(allList,msg);return;
-  }
-  try{
-    // Ambil koleksi tanpa filter server agar dokumen lama/variasi status tetap terbaca
-    // dan tidak bergantung pada composite index Firestore.
-    const snap=await Promise.race([
-      getDocs(collection(db,'news')),
-      new Promise((_,reject)=>setTimeout(()=>reject(new Error('Waktu tunggu koneksi berita habis.')),15000))
-    ]);
-    const news=snap.docs
-      .map(d=>({id:d.id,...d.data()}))
-      .filter(isPublishedNews)
-      .sort((a,b)=>newsDateValue(b.publishedAt||b.createdAt||b.updatedAt)-newsDateValue(a.publishedAt||a.createdAt||a.updatedAt));
-    if(!news.length){
-      const msg='<p class="news-loading">Belum ada berita yang dipublikasikan.</p>';
-      newsMessage(homeList,msg);newsMessage(allList,msg);return;
-    }
-    newsMessage(homeList,news.slice(0,3).map((n,i)=>card(n,i===0)).join(''));
-    newsMessage(allList,news.map(n=>card(n)).join(''));
-  }catch(error){
-    console.error('Gagal memuat berita dari Firestore:',error);
-    const msg=`<div class="news-loading"><p>Berita belum dapat dimuat. Periksa koneksi internet atau pengaturan akses database.</p><button type="button" class="news-retry" id="retry-news">Coba Muat Ulang</button></div>`;
-    newsMessage(homeList,msg);newsMessage(allList,msg);
-    document.getElementById('retry-news')?.addEventListener('click',loadNews);
-  }
-}
+async function loadNews(){if(!isFirebaseConfigured){const msg='<p class="news-loading">CMS berita belum dihubungkan. Berita akan tampil setelah konfigurasi Firebase diaktifkan.</p>';homeList.innerHTML=msg;allList.innerHTML=msg;return;}try{const q=query(collection(db,'news'),where('status','==','published'));const snap=await getDocs(q);const news=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const da=a.publishedAt?.toMillis?.()??a.createdAt?.toMillis?.()??0;const dbb=b.publishedAt?.toMillis?.()??b.createdAt?.toMillis?.()??0;return dbb-da;});if(!news.length){homeList.innerHTML='<p class="news-loading">Belum ada berita yang dipublikasikan.</p>';allList.innerHTML=homeList.innerHTML;return;}homeList.innerHTML=news.slice(0,3).map((n,i)=>card(n,i===0)).join('');allList.innerHTML=news.map(n=>card(n)).join('');}catch(e){console.error(e);const msg='<p class="news-loading">Berita belum dapat dimuat. Silakan coba beberapa saat lagi.</p>';homeList.innerHTML=msg;allList.innerHTML=msg;}}
 applySiteContent();
 loadNews();
 </script>
