@@ -1,5 +1,5 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Berita | Lapas Ngaseman</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><style>
-:root{--navy:#09264d;--blue:#1756a5;--gold:#d6b36d;--ink:#172b45;--muted:#718096;--line:#e5ebf2;--paper:#f4f7fb;--white:#fff;--red:#b42318;--green:#16804d;--shadow:0 12px 32px rgba(10,35,70,.06)}
+:root{--navy:#143d36;--blue:#315b4d;--gold:#cfb277;--ink:#1c2b30;--muted:#687872;--line:#e1e7e4;--paper:#f4f6f2;--white:#fff;--red:#b42318;--green:#16804d;--shadow:0 10px 26px rgba(17,42,36,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .top{background:linear-gradient(110deg,#071b3b,#1555a5);color:#fff;padding:15px 4vw;display:flex;justify-content:space-between;align-items:center;gap:16px}.top h1{font:800 17px Manrope;margin:0}.top p{margin:4px 0 0;color:#d5e1f0;font-size:12px}.wrap{max-width:100%;margin:0;padding:0 0 30px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:var(--shadow);margin-bottom:18px}.panel h2,.login h2{font:800 21px Manrope;color:var(--navy);margin:0 0 7px}.panel h3{font:800 16px Manrope;color:var(--navy);margin:0 0 6px}.muted{color:var(--muted);font-size:13px;line-height:1.65}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:700;font-size:13px;margin:0 0 7px;color:#34465d}input,textarea,select{width:100%;border:1px solid #d9e2ed;border-radius:10px;padding:12px 13px;font-size:13px;background:#fff;color:var(--ink);outline:none;transition:border .18s,box-shadow .18s}input:focus,textarea:focus,select:focus{border-color:#6a9bd7;box-shadow:0 0 0 3px #1756a515}textarea{min-height:130px;resize:vertical}.field{margin-bottom:15px}
@@ -32,6 +32,7 @@
 .editor-field small{font-size:10px;line-height:1.5}
 .editor-empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
 #saveSiteContent{min-width:230px}
+.upload-box{border:1px dashed #aab9b0;background:#f8faf7;padding:18px;border-radius:12px;text-align:center}.upload-box.dragover{border-color:var(--blue);background:#eef4ef}.upload-box .upload-icon{width:38px;height:38px;border-radius:50%;background:#e8efe9;color:var(--blue);display:grid;place-items:center;margin:0 auto 9px;font-size:20px}.upload-box strong{display:block;color:var(--navy);font-size:13px}.upload-box p{font-size:11px;color:var(--muted);margin:5px 0 12px;line-height:1.5}.upload-progress{margin-top:11px}.upload-progress progress{width:100%;height:8px;accent-color:var(--blue)}.upload-progress small{display:block;text-align:left;color:var(--muted);font-size:10px;margin-top:4px}.preview{width:100%;max-width:320px;max-height:210px;background:#eef1ee;border:1px solid var(--line)}
 @media(max-width:620px){.editor-toolbar{grid-template-columns:1fr}.workspace-head{padding-bottom:14px}.workspace-head h2{font-size:20px}#saveSiteContent{width:100%}}
 @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;gap:5px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.side-brand{padding:0 8px 0 0;margin-right:6px;border-right:1px solid var(--line)}.brand-mark{width:34px;height:34px}.side-brand b{font-size:10px}.side-brand small{font-size:8px}.side-label,.side-foot{display:none}.side-link{white-space:nowrap;padding:10px;font-size:11px}.workspace{padding:22px 18px}.workspace-head{margin-bottom:18px}}
 @media(max-width:620px){.top{padding:13px 16px}.top h1{font-size:14px}.top p{font-size:10px}.workspace{padding:18px 13px}.workspace-head{align-items:flex-start;flex-direction:column}.workspace-head h2{font-size:20px}.head-actions{width:100%}.head-actions .btn{flex:1}.welcome-card{padding:24px 21px;min-height:205px}.welcome-graphic{right:-15px;font-size:180px}.stat-grid{grid-template-columns:1fr;gap:9px}.stat-card{padding:14px}.quick-actions{grid-template-columns:1fr}.page-intro{align-items:flex-start;flex-direction:column}.page-intro .btn{width:100%}.grid,.editor-fields{grid-template-columns:1fr}.panel{padding:17px}.newsrow{grid-template-columns:58px minmax(0,1fr);gap:10px}.newsrow img{width:58px;height:56px}.newsrow .actions{grid-column:1/-1;justify-content:flex-start}.newsrow .actions .btn{flex:1}.row.between{align-items:flex-start}.login{margin:25px 14px}.login h2{font-size:20px}}
@@ -60,8 +61,8 @@
       </section>
       <section class="tab-view" id="tab-news">
         <div class="page-intro"><div><span class="eyebrow">PUBLIKASI</span><h2>Kelola Berita</h2><p>Tambahkan berita baru atau perbarui berita yang sudah ada.</p></div><button id="newNewsShortcut" class="btn gold" type="button">＋ Berita Baru</button></div>
-        <div class="panel"><div class="row between"><div><h2 id="formHeading">Tambah Berita Baru</h2><p class="muted">Berita yang berstatus “Dipublikasikan” akan tampil otomatis di halaman Beranda dan Berita.</p></div><button id="resetForm" class="btn light">Berita Baru</button></div><form id="newsForm"><input type="hidden" id="newsId"><div class="field"><label>Judul berita *</label><input id="title" maxlength="180" required placeholder="Contoh: Lapas Ngaseman Gelar Kegiatan Pembinaan..."></div><div class="grid"><div class="field"><label>Kategori *</label><input id="category" maxlength="60" required placeholder="Kegiatan, Pembinaan, Layanan..."></div><div class="field"><label>Tanggal publikasi *</label><input id="publishedAt" type="date" required></div></div><div class="field"><label>Ringkasan berita *</label><textarea id="summary" maxlength="500" required placeholder="Ringkasan singkat yang tampil pada kartu berita."></textarea></div><div class="field"><label>Isi berita lengkap</label><textarea id="body" placeholder="Tuliskan isi berita. Paragraf dipisahkan dengan baris baru."></textarea></div><div class="grid"><div class="field"><label>URL sumber berita (opsional)</label><input id="sourceUrl" type="url" placeholder="https://contoh-situs-berita.go.id/artikel"><button class="btn light" type="button" id="fetchSourceImage" style="margin-top:9px;width:100%">Ambil Foto Otomatis dari Sumber</button><p class="muted">Masukkan alamat artikel, lalu klik tombol untuk mengambil foto utama artikel. Tidak perlu mengunggah file ke Firebase Storage.</p><label style="margin-top:14px">URL foto (bisa diedit manual)</label><input id="imageUrlInput" type="url" placeholder="https://.../foto-berita.jpg"><img id="imagePreview" class="preview hidden" alt="Pratinjau foto"><label style="margin-top:14px">Kredit foto (opsional)</label><input id="photoCredit" maxlength="120" placeholder="Sumber foto / dokumentasi"></div><div class="field"><label>Tentang penggunaan foto</label><div style="padding:15px;border:1px solid var(--line);border-radius:12px;background:#f8fafd"><b style="font-size:13px;color:var(--navy)">Tanpa upload ke Firebase</b><p class="muted" style="margin:7px 0 0">Website akan menampilkan foto langsung dari alamat gambar sumber. Pastikan sumber mengizinkan penggunaan ulang atau Anda memiliki izin. Jika foto sumber tidak dapat diakses, tempel URL gambar lain secara manual.</p></div></div></div><div class="grid"><div class="field"><label>Teks alternatif foto</label><input id="imageAlt" maxlength="160" placeholder="Deskripsi singkat foto"></div><div class="field"><label>Status</label><select id="status"><option value="draft">Simpan sebagai draf</option><option value="published">Publikasikan</option></select></div></div><div class="row"><button class="btn gold" type="submit" id="saveBtn">Simpan Berita</button><button class="btn light" type="button" id="cancelEdit">Batal</button></div></form></div>
-        <div class="panel news-list-panel"><div class="row between"><div><h2>Daftar Berita</h2><p class="muted">Kelola berita yang sudah dibuat oleh seluruh petugas admin.</p></div><button class="btn light" id="refresh">Muat Ulang</button></div><div class="field"><input id="newsSearch" type="search" placeholder="Cari judul atau kategori berita…"></div><div id="newsList" class="muted">Memuat daftar berita…</div></div>
+        <div class="panel"><div class="row between"><div><h2 id="formHeading">Tambah Berita Baru</h2><p class="muted">Berita yang berstatus “Dipublikasikan” akan tampil otomatis di halaman Beranda dan Berita.</p></div><button id="resetForm" class="btn light">Berita Baru</button></div><form id="newsForm"><input type="hidden" id="newsId"><p class="muted">Alur cepat: isi judul, kategori, tanggal, ringkasan, pilih foto (opsional), lalu pilih “Publikasikan” atau simpan sebagai draf.</p><div class="field"><label>Judul berita *</label><input id="title" maxlength="180" required placeholder="Contoh: Lapas Ngaseman Gelar Kegiatan Pembinaan..."></div><div class="grid"><div class="field"><label>Kategori *</label><input id="category" maxlength="60" required placeholder="Kegiatan, Pembinaan, Layanan..."></div><div class="field"><label>Tanggal publikasi *</label><input id="publishedAt" type="date" required></div></div><div class="field"><label>Ringkasan berita *</label><textarea id="summary" maxlength="500" required placeholder="Ringkasan singkat yang tampil pada kartu berita."></textarea></div><div class="field"><label>Isi berita lengkap</label><textarea id="body" placeholder="Tuliskan isi berita. Paragraf dipisahkan dengan baris baru."></textarea></div><div class="grid"><div class="field"><label>Foto berita</label><div class="upload-box" id="imageDropzone"><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="upload-icon">↑</div><strong>Tarik foto ke sini atau pilih dari perangkat</strong><p>Foto JPEG, PNG, atau WebP. Foto akan diperkecil otomatis agar unggahan lebih cepat.</p><button class="btn light" id="chooseImage" type="button">Pilih Foto</button></div><div class="upload-progress hidden" id="uploadProgressWrap"><progress id="uploadProgress" max="100" value="0"></progress><small id="uploadProgressLabel">Menyiapkan foto…</small></div><img id="imagePreview" class="preview hidden" alt="Pratinjau foto berita"><label style="margin-top:14px">Kredit foto (opsional)</label><input id="photoCredit" maxlength="120" placeholder="Sumber foto / dokumentasi"></div><div class="field"><label>Foto dari tautan (opsional)</label><input id="imageUrlInput" type="url" placeholder="Tempel alamat gambar https://..."><p class="muted">Gunakan ini bila foto tersimpan di situs lain. Foto yang diunggah melalui tombol di samping lebih mudah dikelola dan ditampilkan stabil.</p><label style="margin-top:14px">URL artikel sumber (opsional)</label><input id="sourceUrl" type="url" placeholder="https://contoh-situs-berita.go.id/artikel"><button class="btn light" type="button" id="fetchSourceImage" style="margin-top:9px;width:100%">Cari Foto dari Artikel</button><p class="muted">Jika situs menyediakan foto utama, CMS akan menambahkannya ke pratinjau.</p></div></div><div class="grid"><div class="field"><label>Teks alternatif foto</label><input id="imageAlt" maxlength="160" placeholder="Deskripsi singkat foto"></div><div class="field"><label>Status</label><select id="status"><option value="draft">Simpan sebagai draf</option><option value="published">Publikasikan</option></select></div></div><div class="row"><button class="btn gold" type="submit" id="saveBtn">Simpan Berita</button><button class="btn light" type="button" id="cancelEdit">Batal</button></div></form></div>
+        <div class="panel news-list-panel"><div class="row between"><div><h2>Daftar Berita</h2><p class="muted">Kelola berita dari seluruh petugas admin. Status dapat diubah langsung tanpa membuka formulir.</p></div><div class="row"><button class="btn gold" id="newNewsFromList" type="button">+ Berita Baru</button><button class="btn light" id="refresh" type="button">Muat Ulang</button></div></div><div class="field"><input id="newsSearch" type="search" placeholder="Cari judul atau kategori berita…"></div><div id="newsList" class="muted">Memuat daftar berita…</div></div>
       </section>
       <section class="tab-view" id="tab-content">
         <div class="page-intro"><div><span class="eyebrow">PENGELOLAAN HALAMAN</span><h2>Konten Website</h2><p>Perbarui informasi yang ditampilkan pada halaman publik.</p></div></div>
@@ -79,16 +80,19 @@
 import {app,auth,db,storage,isFirebaseConfigured} from './firebase-client.js';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
 import {collection,doc,getDoc,getDocs,addDoc,updateDoc,deleteDoc,setDoc,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
-import {ref,deleteObject} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js';
+import {ref,deleteObject,getDownloadURL,uploadBytesResumable} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js';
 
 const $=id=>document.getElementById(id);
 const notice=$('notice');
-let currentUser=null,currentImagePath='',currentImageUrl='',manualLogin=false,pendingAuthMessage='',authCheckVersion=0;
+let currentUser=null,currentImagePath='',currentImageUrl='',pendingImagePath='',pendingImageUrl='',manualLogin=false,pendingAuthMessage='',authCheckVersion=0,uploadInProgress=false;
 
 function message(text,type=''){notice.textContent=text;notice.className='status '+type;}
 function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
-function dateInput(value){const d=value?.toDate?value.toDate():new Date(value||Date.now());return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
-function dateLabel(value){return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(value?.toDate?value.toDate():new Date(value||Date.now()));}
+function asDate(value){const d=value?.toDate?value.toDate():(value instanceof Date?value:new Date(value||Date.now()));return Number.isNaN(d.getTime())?new Date():d;}
+function dateInput(value){const d=asDate(value);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+function dateLabel(value){return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(asDate(value));}
+function isPublished(item){const status=String(item.status||'').trim().toLowerCase();return ['published','publish','published_live','terbit','tayang'].includes(status)||item.isPublished===true;}
+function millis(value){if(value?.toMillis)return value.toMillis();if(value?.toDate)return value.toDate().getTime();const n=Date.parse(value||'');return Number.isFinite(n)?n:0;}
 function showLogin(){
   $('loginPanel').classList.remove('hidden');
   $('appPanel').classList.add('hidden');
@@ -101,6 +105,9 @@ function showApp(user){
   $('logout').classList.remove('hidden');
 }
 function reset(){
+  if(uploadInProgress){message('Tunggu sampai unggahan foto selesai sebelum mengosongkan formulir.','error');return;}
+  if(pendingImagePath)deleteObject(ref(storage,pendingImagePath)).catch(()=>{});
+  pendingImagePath='';pendingImageUrl='';$('imageFile').value='';$('uploadProgressWrap').classList.add('hidden');
   $('newsForm').reset();$('newsId').value='';$('formHeading').textContent='Tambah Berita Baru';
   $('publishedAt').value=dateInput(new Date());$('imagePreview').classList.add('hidden');
   $('imagePreview').src='';$('imageUrlInput').value='';currentImagePath='';currentImageUrl='';$('saveBtn').textContent='Simpan Berita';
@@ -153,24 +160,53 @@ async function enterAdmin(user){
 }
 
 async function refreshList(){
-  const box=$('newsList');box.textContent='Memuat daftar berita…';
+  const box=$('newsList');box.innerHTML='<p class="muted">Memuat daftar berita…</p>';
   try{
-    const snap=await getDocs(collection(db,'news'));
-    const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updatedAt?.toMillis?.()||b.createdAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||a.createdAt?.toMillis?.()||0));
-    $('statTotal').textContent=items.length;$('statPublished').textContent=items.filter(n=>n.status==='published').length;$('statDraft').textContent=items.filter(n=>n.status!=='published').length;
-    if(!items.length){$('statTotal').textContent='0';$('statPublished').textContent='0';$('statDraft').textContent='0';box.textContent='Belum ada berita.';return;}
-    box.innerHTML=items.map(n=>`<article class="newsrow"><img src="${escapeHtml(n.imageUrl||'')}" alt=""><div><h3>${escapeHtml(n.title||'Tanpa judul')}</h3><p>${escapeHtml(n.category||'')} · ${dateLabel(n.publishedAt)} · <span class="pill ${n.status==='published'?'':'draft'}">${n.status==='published'?'Dipublikasikan':'Draf'}</span></p></div><div class="actions row"><button class="btn light" data-edit="${escapeHtml(n.id)}">Edit</button><button class="btn red" data-delete="${escapeHtml(n.id)}">Hapus</button></div></article>`).join('');
+    const snap=await Promise.race([
+      getDocs(collection(db,'news')),
+      new Promise((_,reject)=>setTimeout(()=>reject(new Error('Waktu tunggu habis. Periksa koneksi internet dan Firestore Rules.')),15000))
+    ]);
+    const items=snap.docs.map(d=>({id:d.id,...d.data()}))
+      .sort((a,b)=>millis(b.updatedAt||b.createdAt||b.publishedAt)-millis(a.updatedAt||a.createdAt||a.publishedAt));
+    $('statTotal').textContent=items.length;
+    $('statPublished').textContent=items.filter(isPublished).length;
+    $('statDraft').textContent=items.length-items.filter(isPublished).length;
+    if(!items.length){box.textContent='Belum ada berita. Klik “Tambah Berita Baru” untuk membuat berita pertama.';return;}
+    box.innerHTML=items.map(n=>{
+      const live=isPublished(n);
+      return `<article class="newsrow"><img src="${escapeHtml(n.imageUrl||'')}" alt="" loading="lazy"><div><h3>${escapeHtml(n.title||'Tanpa judul')}</h3><p>${escapeHtml(n.category||'Tanpa kategori')} · ${dateLabel(n.publishedAt||n.createdAt)} · <span class="pill ${live?'':'draft'}">${live?'Dipublikasikan':'Draf'}</span></p></div><div class="actions row"><button class="btn light" data-edit="${escapeHtml(n.id)}" type="button">Edit</button><button class="btn light" data-toggle-status="${escapeHtml(n.id)}" data-next-status="${live?'draft':'published'}" type="button">${live?'Jadikan Draf':'Publikasikan'}</button><button class="btn red" data-delete="${escapeHtml(n.id)}" type="button">Hapus</button></div></article>`;
+    }).join('');
     box.querySelectorAll('[data-edit]').forEach(button=>button.onclick=()=>editNews(button.dataset.edit));
     box.querySelectorAll('[data-delete]').forEach(button=>button.onclick=()=>removeNews(button.dataset.delete));
-  }catch(error){console.error(error);box.textContent='Gagal memuat daftar berita: '+firebaseError(error);}
+    box.querySelectorAll('[data-toggle-status]').forEach(button=>button.onclick=()=>changeNewsStatus(button.dataset.toggleStatus,button.dataset.nextStatus));
+    const search=$('newsSearch')?.value.trim().toLocaleLowerCase('id')||'';
+    box.querySelectorAll('.newsrow').forEach(row=>row.classList.toggle('hidden',search&&!row.textContent.toLocaleLowerCase('id').includes(search)));
+  }catch(error){
+    console.error('Gagal memuat daftar berita:',error);
+    box.innerHTML=`<div class="status error">Daftar berita gagal dimuat: ${escapeHtml(firebaseError(error))}<br><button class="btn light" id="retryAdminNews" type="button">Coba Lagi</button></div>`;
+    $('retryAdminNews')?.addEventListener('click',refreshList);
+  }
+}
+async function changeNewsStatus(id,status){
+  const button=document.querySelector(`[data-toggle-status="${CSS.escape(id)}"]`);
+  if(button)button.disabled=true;
+  try{
+    await updateDoc(doc(db,'news',id),{status,updatedAt:serverTimestamp(),updatedBy:currentUser?.uid||''});
+    message(status==='published'?'Berita berhasil dipublikasikan.':'Berita dipindahkan ke draf.','ok');
+    await refreshList();
+  }catch(error){
+    console.error(error);message('Status berita gagal diperbarui: '+firebaseError(error),'error');
+    if(button)button.disabled=false;
+  }
 }
 async function editNews(id){
+  if(uploadInProgress){message('Tunggu sampai unggahan foto selesai sebelum membuka berita lain.','error');return;}
   try{
     const snap=await getDoc(doc(db,'news',id));if(!snap.exists()){message('Berita tidak ditemukan.','error');return;}
     const n=snap.data();$('newsId').value=id;$('title').value=n.title||'';$('category').value=n.category||'';
     $('publishedAt').value=dateInput(n.publishedAt);$('summary').value=n.summary||'';$('body').value=n.body||'';
     $('sourceUrl').value=n.sourceUrl||'';$('photoCredit').value=n.photoCredit||'';$('imageAlt').value=n.imageAlt||'';
-    $('status').value=n.status||'draft';currentImagePath=n.imagePath||'';currentImageUrl=n.imageUrl||'';$('imageUrlInput').value=n.imageUrl||'';
+    $('status').value=n.status||'draft';if(pendingImagePath)deleteObject(ref(storage,pendingImagePath)).catch(()=>{});pendingImagePath='';pendingImageUrl='';$('imageFile').value='';$('uploadProgressWrap').classList.add('hidden');currentImagePath=n.imagePath||'';currentImageUrl=n.imageUrl||'';$('imageUrlInput').value=n.imageUrl||'';
     if(n.imageUrl){$('imagePreview').src=n.imageUrl;$('imagePreview').classList.remove('hidden');}else $('imagePreview').classList.add('hidden');
     $('formHeading').textContent='Edit Berita';$('saveBtn').textContent='Simpan Perubahan';window.scrollTo({top:0,behavior:'smooth'});
   }catch(error){message('Gagal membuka berita: '+firebaseError(error),'error');}
@@ -187,7 +223,7 @@ async function removeNews(id){
 
 
 const siteEditorStatus=$('siteEditorStatus');
-let siteEditorReady=false;
+let siteEditorReady=false,legacySiteContent=null;
 const pageNames={beranda:'Beranda',profil:'Profil',berita:'Berita (konten halaman)',layanan:'Layanan Publik',organisasi:'Struktur Organisasi',galeri:'Galeri',kontak:'Kontak',global:'Header & Footer'};
 function nodePath(root,node){
   const parts=[];let current=node;
@@ -221,6 +257,7 @@ function addEditorField(container,label,value,key,type='text',hint=''){
 }
 async function loadSiteEditor(){
   siteEditorReady=false;
+  legacySiteContent=null;
   $('saveSiteContent').disabled=true;
   siteEditorStatus.textContent='Mengambil struktur website…';
   $('siteContentFields').replaceChildren();
@@ -265,7 +302,9 @@ async function loadSiteEditor(){
     }
     if(!textCount&&!imageCount&&!linkCount)throw new Error('Tidak ada elemen konten yang dapat diedit pada index.html.');
     const saved=await getDoc(doc(db,'siteContent','main'));
-    if(saved.exists()){
+    const legacyContent=saved.exists()&&saved.data().schemaVersion!==2;
+    if(legacyContent){const previous=saved.data();legacySiteContent={texts:previous.texts||{},images:previous.images||{},links:previous.links||{},imageAlts:previous.imageAlts||{}};}
+    if(saved.exists()&&!legacyContent){
       const data=saved.data();
       $('siteContentForm').querySelectorAll('[data-cms-key]').forEach(control=>{
         const type=control.dataset.cmsType,key=control.dataset.cmsKey;
@@ -276,7 +315,9 @@ async function loadSiteEditor(){
     }
     siteEditorReady=true;
     $('saveSiteContent').disabled=false;
-    siteEditorStatus.textContent=`Editor siap: ${textCount} bagian teks, ${imageCount} gambar, dan ${linkCount} tautan terdeteksi.`;
+    siteEditorStatus.textContent=legacyContent
+      ? `Editor siap: ${textCount} bagian teks, ${imageCount} gambar, dan ${linkCount} tautan. Konten versi lama tidak dimuat agar tidak tertukar pada susunan halaman baru. Isi kembali perubahan yang ingin dipertahankan lalu simpan.`
+      : `Editor siap: ${textCount} bagian teks, ${imageCount} gambar, dan ${linkCount} tautan terdeteksi.`;
     siteEditorStatus.className='status ok';
   }catch(error){
     console.error('Gagal memuat editor website:',error);
@@ -303,7 +344,9 @@ $('siteContentForm').addEventListener('submit',async event=>{
       else if(type==='link')links[key]=control.value.trim();
       else texts[key]=control.value;
     });
-    await setDoc(doc(db,'siteContent','main'),{texts,images,links,imageAlts,updatedAt:serverTimestamp(),updatedBy:currentUser.uid,updatedByEmail:currentUser.email||''});
+    const updatedContent={schemaVersion:2,texts,images,links,imageAlts,updatedAt:serverTimestamp(),updatedBy:currentUser.uid,updatedByEmail:currentUser.email||''};
+    if(legacySiteContent)updatedContent.legacySiteContent=legacySiteContent;
+    await setDoc(doc(db,'siteContent','main'),updatedContent);
     siteEditorStatus.textContent='Seluruh perubahan konten website berhasil disimpan ke Firebase.';
     siteEditorStatus.className='status ok';
     message('Konten website berhasil diperbarui. Perubahan akan tampil pada website publik.','ok');
@@ -341,6 +384,8 @@ $('loginForm').addEventListener('submit',async event=>{
 // Optimasi foto agresif di browser agar file yang dikirim jauh lebih kecil.
 // Utamakan WebP; gunakan JPEG bila browser tidak mendukung WebP.
 async function prepareNewsImage(file){
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Pilih foto berformat JPEG, PNG, atau WebP.');
+  if(file.size>20*1024*1024)throw new Error('Ukuran foto awal maksimal 20 MB.');
   let bitmap;
   try{
     if('createImageBitmap' in window) bitmap=await createImageBitmap(file,{imageOrientation:'from-image'});
@@ -392,6 +437,30 @@ function previewNewsImage(url){
   $('imagePreview').onerror=()=>message('Foto tidak dapat dimuat dari sumber tersebut. Coba URL foto lain atau periksa izin hotlink dari situs sumber.','error');
   $('imagePreview').onload=()=>message('Pratinjau foto berhasil dimuat.','ok');
 }
+async function uploadNewsImage(file){
+  if(!file||uploadInProgress)return;
+  if(!currentUser){message('Silakan login kembali sebelum mengunggah foto.','error');return;}
+  const zone=$('imageDropzone'),choose=$('chooseImage'),progressWrap=$('uploadProgressWrap'),progress=$('uploadProgress'),progressLabel=$('uploadProgressLabel');
+  uploadInProgress=true;choose.disabled=true;$('saveBtn').disabled=true;zone.classList.remove('dragover');progressWrap.classList.remove('hidden');progress.value=0;progressLabel.textContent='Menyiapkan foto…';
+  try{
+    const optimized=await prepareNewsImage(file),blob=optimized.blob;
+    const extension=optimized.contentType==='image/webp'?'webp':'jpg';
+    const path=`news/${Date.now()}-${Math.random().toString(36).slice(2,10)}.${extension}`;
+    const task=uploadBytesResumable(ref(storage,path),blob,{contentType:optimized.contentType,customMetadata:{uploadedBy:currentUser.uid}});
+    const imageUrl=await new Promise((resolve,reject)=>task.on('state_changed',snapshot=>{const percent=Math.round(snapshot.bytesTransferred/snapshot.totalBytes*100);progress.value=percent;progressLabel.textContent=`Mengunggah foto… ${percent}%`;},reject,async()=>{try{resolve(await getDownloadURL(task.snapshot.ref));}catch(error){reject(error);}}));
+    if(pendingImagePath)deleteObject(ref(storage,pendingImagePath)).catch(()=>{});
+    pendingImagePath=path;pendingImageUrl=imageUrl;$('imageUrlInput').value=imageUrl;previewNewsImage(imageUrl);
+    if(!$('imageAlt').value.trim())$('imageAlt').value=file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim();
+    progress.value=100;progressLabel.textContent=`Foto siap digunakan · ${formatBytes(blob.size)}`;message('Foto berhasil diunggah dan siap disimpan bersama berita.','ok');
+  }catch(error){console.error('Unggah foto gagal:',error);message('Gagal mengunggah foto: '+firebaseError(error),'error');progressWrap.classList.add('hidden');}
+  finally{uploadInProgress=false;choose.disabled=false;$('saveBtn').disabled=false;$('imageFile').value='';}
+}
+$('chooseImage').addEventListener('click',()=>$('imageFile').click());
+$('imageFile').addEventListener('change',event=>uploadNewsImage(event.target.files?.[0]));
+$('imageDropzone').addEventListener('click',event=>{if(!event.target.closest('button'))$('imageFile').click();});
+$('imageDropzone').addEventListener('dragover',event=>{event.preventDefault();$('imageDropzone').classList.add('dragover');});
+$('imageDropzone').addEventListener('dragleave',()=> $('imageDropzone').classList.remove('dragover'));
+$('imageDropzone').addEventListener('drop',event=>{event.preventDefault();uploadNewsImage(event.dataTransfer?.files?.[0]);});
 $('imageUrlInput').addEventListener('change',()=>previewNewsImage($('imageUrlInput').value));
 $('imageUrlInput').addEventListener('paste',()=>setTimeout(()=>previewNewsImage($('imageUrlInput').value),0));
 $('fetchSourceImage').addEventListener('click',async()=>{
@@ -421,12 +490,15 @@ $('newsForm').addEventListener('submit',async event=>{
     if(!$('publishedAt').value)throw new Error('Pilih tanggal publikasi terlebih dahulu.');
     const date=new Date($('publishedAt').value+'T12:00:00');
     if(Number.isNaN(date.getTime()))throw new Error('Tanggal publikasi tidak valid.');
-    const data={title:$('title').value.trim(),category:$('category').value.trim(),summary:$('summary').value.trim(),body:$('body').value.trim(),sourceUrl:$('sourceUrl').value.trim(),photoCredit:$('photoCredit').value.trim(),imageAlt:$('imageAlt').value.trim(),imageUrl,imagePath:(currentImageUrl===imageUrl?currentImagePath:''),status:$('status').value,publishedAt:Timestamp.fromDate(date),updatedAt:serverTimestamp(),updatedBy:currentUser.uid,updatedByEmail:currentUser.email||''};
+    const imagePath=pendingImageUrl===imageUrl?pendingImagePath:(currentImageUrl===imageUrl?currentImagePath:'');
+    const data={title:$('title').value.trim(),category:$('category').value.trim(),summary:$('summary').value.trim(),body:$('body').value.trim(),sourceUrl:$('sourceUrl').value.trim(),photoCredit:$('photoCredit').value.trim(),imageAlt:$('imageAlt').value.trim(),imageUrl,imagePath,status:$('status').value,publishedAt:Timestamp.fromDate(date),updatedAt:serverTimestamp(),updatedBy:currentUser.uid,updatedByEmail:currentUser.email||''};
     if(!data.title||!data.summary)throw new Error('Judul dan ringkasan wajib diisi.');
     if(id)await updateDoc(doc(db,'news',id),data);
     else{data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;data.createdByEmail=currentUser.email||'';await addDoc(collection(db,'news'),data);}
     // Hapus foto lama dari Storage hanya setelah dokumen berhasil disimpan.
-    if(currentImagePath&&currentImageUrl!==imageUrl){try{await deleteObject(ref(storage,currentImagePath));}catch(error){console.warn('Foto lama tidak terhapus:',error);}}
+    if(currentImagePath&&currentImagePath!==imagePath){try{await deleteObject(ref(storage,currentImagePath));}catch(error){console.warn('Foto lama tidak terhapus:',error);}}
+    if(pendingImagePath&&pendingImagePath!==imagePath){try{await deleteObject(ref(storage,pendingImagePath));}catch(error){console.warn('Foto baru yang tidak dipakai tidak terhapus:',error);}}
+    pendingImagePath='';pendingImageUrl='';
     message(id?'Berita berhasil diperbarui.':'Berita berhasil disimpan.','ok');
     reset();button.disabled=false;button.textContent='Simpan Berita';
     refreshList().catch(error=>console.error('Pembaruan daftar berita gagal:',error));
@@ -451,9 +523,10 @@ function openAdminTab(name){
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>openAdminTab(b.dataset.tab)));
 document.querySelectorAll('[data-go-tab]').forEach(b=>b.addEventListener('click',()=>openAdminTab(b.dataset.goTab)));
 $('newNewsShortcut')?.addEventListener('click',()=>{reset();$('newsForm').scrollIntoView({behavior:'smooth',block:'start'});});
+$('newNewsFromList')?.addEventListener('click',()=>{reset();$('newsForm').scrollIntoView({behavior:'smooth',block:'start'});$('title').focus();});
 $('newsSearch')?.addEventListener('input',()=>{
   const q=$('newsSearch').value.trim().toLocaleLowerCase('id');
-  $('newsList').querySelectorAll('.newsrow').forEach(row=>row.classList.toggle('hidden',!row.textContent.toLocaleLowerCase('id').includes(q)));
+  $('newsList').querySelectorAll('.newsrow').forEach(row=>row.classList.toggle('hidden',!!q&&!row.textContent.toLocaleLowerCase('id').includes(q)));
 });
 
 if(!isFirebaseConfigured||!auth||!db||!storage){
