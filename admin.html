@@ -80,7 +80,7 @@
 import {app,auth,db,storage,isFirebaseConfigured} from './firebase-client.js';
 import {seedNews} from './seed-news.js';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
-import {collection,doc,getDoc,getDocs,addDoc,updateDoc,deleteDoc,setDoc,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+import {collection,doc,getDoc,getDocs,addDoc,updateDoc,deleteDoc,setDoc,writeBatch,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 import {ref,deleteObject,getDownloadURL,uploadBytesResumable} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js';
 
 const $=id=>document.getElementById(id);
@@ -145,11 +145,10 @@ async function enterAdmin(user){
       return;
     }
     showApp(user);
-    message('Login berhasil. Memastikan berita awal tersedia di Firebase…');
+    // Jangan impor seed otomatis saat login. Impor otomatis dapat menghidupkan
+    // kembali berita sumber yang sengaja dihapus oleh administrator.
+    message('Login berhasil. Memuat berita dari Firebase…');
     reset();
-    // Impor berita sumber satu kali otomatis setelah akun admin tervalidasi.
-    // ID dokumen tetap sehingga proses aman dijalankan berulang kali.
-    await importVerifiedNews({askConfirmation:false});
     await refreshList();
     await loadSiteEditor();
   }catch(error){
@@ -170,6 +169,9 @@ async function importVerifiedNews({askConfirmation=true}={}){
   try{
     for(const item of seedNews){
       const target=doc(db,'news',item.id);
+      // Tombstone mencegah berita seed yang pernah dihapus dimasukkan kembali.
+      const deleted=await getDoc(doc(db,'deletedNews',item.id));
+      if(deleted.exists()){skipped++;continue;}
       const existing=await getDoc(target);
       if(existing.exists()){skipped++;continue;}
       const {id,...data}=item;
@@ -220,10 +222,23 @@ async function editNews(id){
 async function removeNews(id){
   if(!confirm('Hapus berita ini secara permanen?'))return;
   try{
-    const snap=await getDoc(doc(db,'news',id));const path=snap.exists()?snap.data()?.imagePath:null;
-    await deleteDoc(doc(db,'news',id));
+    const newsRef=doc(db,'news',id);
+    const snap=await getDoc(newsRef);
+    const newsData=snap.exists()?snap.data():{};
+    const path=newsData?.imagePath||null;
+    // Catat penghapusan dan hapus berita dalam satu batch agar impor seed
+    // berikutnya tidak dapat membuat ulang berita yang sama.
+    const batch=writeBatch(db);
+    batch.set(doc(db,'deletedNews',id),{
+      title:newsData?.title||'',
+      deletedAt:serverTimestamp(),
+      deletedBy:currentUser.uid,
+      deletedByEmail:currentUser.email||''
+    });
+    batch.delete(newsRef);
+    await batch.commit();
     if(path){try{await deleteObject(ref(storage,path));}catch(error){console.warn('Foto tidak terhapus:',error);}}
-    message('Berita berhasil dihapus.','ok');await refreshList();
+    message('Berita berhasil dihapus permanen dan tidak akan diimpor kembali.','ok');await refreshList();
   }catch(error){message('Gagal menghapus berita: '+firebaseError(error),'error');}
 }
 
@@ -282,7 +297,7 @@ async function loadSiteEditor(){
       if(node.parentElement?.closest('script,style,noscript,#home-news-list,#all-news-list'))continue;
       const path=nodePath(root,node);if(path===null)continue;
       const group=pageGroup(node);const key='tx_'+path.replace(/[^0-9]/g,'_');
-      addEditorField(ensureGroup(group),labelForNode(node),node.nodeValue.trim(),key,'textarea','Teks website');
+      addEditorField(ensureGroup(group),labelForNode(node),node.nodeValue,key,'textarea','Teks website. Spasi dan baris baru dipertahankan agar tampilan tidak berubah.');
       textCount++;
     }
     const elements=[...root.querySelectorAll('img,a')];
@@ -316,7 +331,7 @@ async function loadSiteEditor(){
         const type=control.dataset.cmsType,key=control.dataset.cmsKey;
         const bucket=type==='image'?'images':type==='link'?'links':'texts';
         if(data[bucket]&&Object.prototype.hasOwnProperty.call(data[bucket],key))control.value=data[bucket][key];
-        if(key.startsWith('ia_')&&data.imageAlts?.[key])control.value=data.imageAlts[key];
+        if(key.startsWith('ia_')&&data.imageAlts&&Object.prototype.hasOwnProperty.call(data.imageAlts,key))control.value=data.imageAlts[key];
       });
     }
     siteEditorReady=true;
@@ -353,7 +368,16 @@ $('siteContentForm').addEventListener('submit',async event=>{
     const updatedContent={schemaVersion:2,texts,images,links,imageAlts,updatedAt:serverTimestamp(),updatedBy:currentUser.uid,updatedByEmail:currentUser.email||''};
     if(legacySiteContent)updatedContent.legacySiteContent=legacySiteContent;
     await setDoc(doc(db,'siteContent','main'),updatedContent);
-    siteEditorStatus.textContent='Seluruh perubahan konten website berhasil disimpan ke Firebase.';
+    // Baca ulang dokumen untuk memastikan perubahan benar-benar tersimpan, bukan hanya antrean lokal.
+    const savedCheck=await getDoc(doc(db,'siteContent','main'));
+    if(!savedCheck.exists()||savedCheck.data().schemaVersion!==2)throw new Error('Pemeriksaan setelah simpan gagal: dokumen konten website belum terbaca kembali.');
+    const verified=savedCheck.data();
+    const expected={texts:Object.keys(texts).length,images:Object.keys(images).length,links:Object.keys(links).length};
+    for(const bucket of Object.keys(expected)){
+      const actual=Object.keys(verified[bucket]||{}).length;
+      if(actual!==expected[bucket])throw new Error(`Pemeriksaan setelah simpan gagal pada ${bucket}: ${actual}/${expected[bucket]} data terbaca.`);
+    }
+    siteEditorStatus.textContent='Tersimpan dan terverifikasi di Firebase. Perubahan teks, foto, dan tautan akan diterapkan saat halaman publik dimuat ulang.';
     siteEditorStatus.className='status ok';
     message('Konten website berhasil diperbarui. Perubahan akan tampil pada website publik.','ok');
   }catch(error){

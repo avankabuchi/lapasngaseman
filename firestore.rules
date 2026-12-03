@@ -24,6 +24,12 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // Penanda penghapusan hanya dapat dikelola admin. Dokumen ini mencegah
+    // berita bawaan (seed) yang dihapus agar tidak diimpor kembali.
+    match /deletedNews/{newsId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
     // Konten statis harus bisa dibaca publik. Hanya admin aktif yang boleh menulis.
     match /siteContent/{documentId} {
       allow read: if true;

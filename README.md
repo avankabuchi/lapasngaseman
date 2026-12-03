@@ -73,3 +73,11 @@ Firestore kepada publik.
 ## Menggunakan foto dari Google Drive
 
 Pada halaman Admin, tempel tautan berbagi Google Drive pada kolom foto dari tautan. Atur izin file menjadi **Siapa saja yang memiliki link — Pelihat**. Sistem mengubah tautan berbagi menjadi URL thumbnail agar dapat ditampilkan sebagai foto berita maupun foto pada editor konten website. Tautan langsung dari layanan gambar lain tetap dapat digunakan.
+
+
+## Perbaikan penghapusan berita
+- Login admin tidak lagi menjalankan impor berita awal secara otomatis.
+- Saat berita dihapus, CMS mencatat penanda pada koleksi `deletedNews` dan menghapus dokumen berita dalam satu batch.
+- Tombstone pada `deletedNews` membuat berita bawaan yang telah dihapus dilewati oleh fitur impor manual, sehingga tidak muncul kembali.
+- Setelah memperbarui website, publikasikan ulang `firestore.rules` dari paket ini ke Firebase Console agar admin dapat membaca dan menulis koleksi `deletedNews`.
+- Berita bawaan yang sebelumnya sempat muncul kembali karena perilaku versi lama perlu dihapus sekali lagi setelah versi baru dan rules diterapkan.
