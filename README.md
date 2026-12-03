@@ -46,3 +46,25 @@ Foto berita awal ditampilkan dari alamat gambar penerbit/sumber aslinya, bukan f
 - `seed-news.js` — data berita awal dan URL foto sumber.
 - `firestore.rules`, `storage.rules` — aturan akses Firebase.
 - `api/extract-image.js` — fungsi opsional untuk mengambil foto utama dari halaman artikel.
+
+
+## Perbaikan status "Belum ada berita yang dipublikasikan"
+
+Pada versi ini, berita awal di `seed-news.js` akan otomatis diimpor ke koleksi
+`news` setelah administrator berhasil login dan lolos verifikasi dokumen
+`admins/{UID}`. Admin tidak perlu menekan tombol impor secara manual.
+Impor menggunakan ID dokumen tetap sehingga tidak membuat duplikat saat
+admin login kembali. Setelah impor, CMS memuat ulang daftar berita.
+
+Jika berita masih belum tampil:
+1. Pastikan Firestore Database sudah dibuat pada project `lapas-ngaseman`.
+2. Pastikan `firestore.rules` pada paket ini sudah dipublikasikan ke project.
+3. Pastikan akun admin dapat login dan dokumen `admins/{UID}` memiliki
+   `active: true` (Boolean) dan `role: "admin"`.
+4. Buka `admin.html`, login, lalu lihat pesan hasil impor pada bagian status.
+5. Periksa Console browser jika muncul `permission-denied` atau error jaringan.
+
+Koleksi yang digunakan adalah `news`; setiap berita harus memiliki
+`status: "published"` agar dapat dibaca oleh halaman publik. Firestore Rules
+membatasi penulisan berita hanya untuk admin aktif. Jangan membuka akses tulis
+Firestore kepada publik.

@@ -145,8 +145,11 @@ async function enterAdmin(user){
       return;
     }
     showApp(user);
-    message('Selamat datang, '+(result.data.name||user.email||'Administrator')+'.','ok');
+    message('Login berhasil. Memastikan berita awal tersedia di Firebase…');
     reset();
+    // Impor berita sumber satu kali otomatis setelah akun admin tervalidasi.
+    // ID dokumen tetap sehingga proses aman dijalankan berulang kali.
+    await importVerifiedNews({askConfirmation:false});
     await refreshList();
     await loadSiteEditor();
   }catch(error){
@@ -158,10 +161,10 @@ async function enterAdmin(user){
 }
 
 
-async function importVerifiedNews(){
+async function importVerifiedNews({askConfirmation=true}={}){
   const button=$('importSeedNews');
   if(!currentUser){message('Silakan login sebagai admin terlebih dahulu.','error');return;}
-  if(!confirm('Impor berita pilihan dari sumber yang telah diverifikasi ke Firebase? Berita yang sudah ada tidak akan ditimpa.'))return;
+  if(askConfirmation && !confirm('Impor berita pilihan dari sumber yang telah diverifikasi ke Firebase? Berita yang sudah ada tidak akan ditimpa.'))return;
   button.disabled=true;button.textContent='Mengimpor berita…';
   let added=0,skipped=0;
   try{
