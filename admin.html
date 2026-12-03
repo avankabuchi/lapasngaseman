@@ -61,7 +61,7 @@
       </section>
       <section class="tab-view" id="tab-news">
         <div class="page-intro"><div><span class="eyebrow">PUBLIKASI</span><h2>Kelola Berita</h2><p>Tambahkan berita baru atau perbarui berita yang sudah ada.</p></div><button id="newNewsShortcut" class="btn gold" type="button">＋ Berita Baru</button></div>
-        <div class="panel"><div class="row between"><div><h2 id="formHeading">Tambah Berita Baru</h2><p class="muted">Berita yang berstatus “Dipublikasikan” akan tampil otomatis di halaman Beranda dan Berita.</p></div><button id="resetForm" class="btn light">Berita Baru</button></div><form id="newsForm"><input type="hidden" id="newsId"><div class="field"><label>Judul berita *</label><input id="title" maxlength="180" required placeholder="Contoh: Lapas Ngaseman Gelar Kegiatan Pembinaan..."></div><div class="grid"><div class="field"><label>Kategori *</label><input id="category" maxlength="60" required placeholder="Kegiatan, Pembinaan, Layanan..."></div><div class="field"><label>Tanggal publikasi *</label><input id="publishedAt" type="date" required></div></div><div class="field"><label>Ringkasan berita *</label><textarea id="summary" maxlength="500" required placeholder="Ringkasan singkat yang tampil pada kartu berita."></textarea></div><div class="field"><label>Isi berita lengkap</label><textarea id="body" placeholder="Tuliskan isi berita. Paragraf dipisahkan dengan baris baru."></textarea></div><div class="grid"><div class="field"><label>Foto berita</label><div class="upload-box" id="imageDropzone"><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="upload-icon">↑</div><strong>Tarik foto ke sini atau pilih dari perangkat</strong><p>Foto JPEG, PNG, atau WebP. Foto akan diperkecil otomatis agar unggahan lebih cepat.</p><button class="btn light" id="chooseImage" type="button">Pilih Foto</button></div><div class="upload-progress hidden" id="uploadProgressWrap"><progress id="uploadProgress" max="100" value="0"></progress><small id="uploadProgressLabel">Menyiapkan foto…</small></div><img id="imagePreview" class="preview hidden" alt="Pratinjau foto berita"><label style="margin-top:14px">Kredit foto (opsional)</label><input id="photoCredit" maxlength="120" placeholder="Sumber foto / dokumentasi"></div><div class="field"><label>Foto dari tautan (opsional)</label><input id="imageUrlInput" type="url" placeholder="Tempel alamat gambar https://..."><p class="muted">Gunakan ini bila foto tersimpan di situs lain. Foto yang diunggah melalui tombol di samping lebih mudah dikelola dan ditampilkan stabil.</p><label style="margin-top:14px">URL artikel sumber (opsional)</label><input id="sourceUrl" type="url" placeholder="https://contoh-situs-berita.go.id/artikel"><button class="btn light" type="button" id="fetchSourceImage" style="margin-top:9px;width:100%">Cari Foto dari Artikel</button><p class="muted">Jika situs menyediakan foto utama, CMS akan menambahkannya ke pratinjau.</p></div></div><div class="grid"><div class="field"><label>Teks alternatif foto</label><input id="imageAlt" maxlength="160" placeholder="Deskripsi singkat foto"></div><div class="field"><label>Status</label><select id="status"><option value="draft">Simpan sebagai draf</option><option value="published">Publikasikan</option></select></div></div><div class="row"><button class="btn gold" type="submit" id="saveBtn">Simpan Berita</button><button class="btn light" type="button" id="cancelEdit">Batal</button></div></form></div>
+        <div class="panel"><div class="row between"><div><h2 id="formHeading">Tambah Berita Baru</h2><p class="muted">Berita yang berstatus “Dipublikasikan” akan tampil otomatis di halaman Beranda dan Berita.</p></div><button id="resetForm" class="btn light">Berita Baru</button></div><form id="newsForm"><input type="hidden" id="newsId"><div class="field"><label>Judul berita *</label><input id="title" maxlength="180" required placeholder="Contoh: Lapas Ngaseman Gelar Kegiatan Pembinaan..."></div><div class="grid"><div class="field"><label>Kategori *</label><input id="category" maxlength="60" required placeholder="Kegiatan, Pembinaan, Layanan..."></div><div class="field"><label>Tanggal publikasi *</label><input id="publishedAt" type="date" required></div></div><div class="field"><label>Ringkasan berita *</label><textarea id="summary" maxlength="500" required placeholder="Ringkasan singkat yang tampil pada kartu berita."></textarea></div><div class="field"><label>Isi berita lengkap</label><textarea id="body" placeholder="Tuliskan isi berita. Paragraf dipisahkan dengan baris baru."></textarea></div><div class="grid"><div class="field"><label>Foto berita</label><div class="upload-box" id="imageDropzone"><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="upload-icon">↑</div><strong>Tarik foto ke sini atau pilih dari perangkat</strong><p>Foto JPEG, PNG, atau WebP. Foto akan diperkecil otomatis agar unggahan lebih cepat.</p><button class="btn light" id="chooseImage" type="button">Pilih Foto</button></div><div class="upload-progress hidden" id="uploadProgressWrap"><progress id="uploadProgress" max="100" value="0"></progress><small id="uploadProgressLabel">Menyiapkan foto…</small></div><img id="imagePreview" class="preview hidden" alt="Pratinjau foto berita"><label style="margin-top:14px">Kredit foto (opsional)</label><input id="photoCredit" maxlength="120" placeholder="Sumber foto / dokumentasi"></div><div class="field"><label>Foto dari tautan / Google Drive (opsional)</label><input id="imageUrlInput" type="url" placeholder="Tempel link gambar atau link berbagi Google Drive"><p class="muted">Google Drive didukung. Ubah akses file menjadi “Siapa saja yang memiliki link — Pelihat”, lalu tempel link Bagikan di sini. Link Drive akan dikonversi otomatis agar foto tampil di website.</p><label style="margin-top:14px">URL artikel sumber (opsional)</label><input id="sourceUrl" type="url" placeholder="https://contoh-situs-berita.go.id/artikel"><button class="btn light" type="button" id="fetchSourceImage" style="margin-top:9px;width:100%">Cari Foto dari Artikel</button><p class="muted">Jika situs menyediakan foto utama, CMS akan menambahkannya ke pratinjau.</p></div></div><div class="grid"><div class="field"><label>Teks alternatif foto</label><input id="imageAlt" maxlength="160" placeholder="Deskripsi singkat foto"></div><div class="field"><label>Status</label><select id="status"><option value="draft">Simpan sebagai draf</option><option value="published">Publikasikan</option></select></div></div><div class="row"><button class="btn gold" type="submit" id="saveBtn">Simpan Berita</button><button class="btn light" type="button" id="cancelEdit">Batal</button></div></form></div>
         <div class="panel news-list-panel"><div class="row between"><div><h2>Daftar Berita</h2><p class="muted">Kelola berita yang sudah dibuat oleh seluruh petugas admin.</p></div><div class="row"><button class="btn gold" id="importSeedNews" type="button">＋ Impor Berita Terverifikasi</button><button class="btn light" id="refresh">Muat Ulang</button></div></div><div class="field"><input id="newsSearch" type="search" placeholder="Cari judul atau kategori berita…"></div><div id="newsList" class="muted">Memuat daftar berita…</div></div>
       </section>
       <section class="tab-view" id="tab-content">
@@ -346,7 +346,7 @@ $('siteContentForm').addEventListener('submit',async event=>{
     $('siteContentForm').querySelectorAll('[data-cms-key]').forEach(control=>{
       const key=control.dataset.cmsKey,type=control.dataset.cmsType;
       if(key.startsWith('ia_'))imageAlts[key]=control.value.trim();
-      else if(type==='image')images[key]=control.value.trim();
+      else if(type==='image')images[key]=normalizeImageUrl(control.value.trim());
       else if(type==='link')links[key]=control.value.trim();
       else texts[key]=control.value;
     });
@@ -434,11 +434,31 @@ function formatBytes(bytes){
   return `${(bytes/1024/1024).toFixed(2)} MB`;
 }
 
-function previewNewsImage(url){
+// Mengubah tautan berbagi Google Drive menjadi URL gambar yang dapat ditampilkan.
+function normalizeImageUrl(url){
   const clean=(url||'').trim();
+  if(!clean)return '';
+  let parsed;
+  try{parsed=new URL(clean);}catch{throw new Error('Tautan foto tidak valid.');}
+  if(!['http:','https:'].includes(parsed.protocol))throw new Error('URL foto harus menggunakan http:// atau https://.');
+  const host=parsed.hostname.toLowerCase();
+  if(host==='drive.google.com'||host==='www.drive.google.com'||host==='drive.usercontent.google.com'){
+    let id='';
+    const pathMatch=parsed.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if(pathMatch)id=pathMatch[1];
+    if(!id)id=parsed.searchParams.get('id')||'';
+    if(!id)throw new Error('ID file Google Drive tidak ditemukan. Gunakan link Bagikan file Google Drive.');
+    // File harus disetel ke "Siapa saja yang memiliki link" sebagai Pelihat.
+    return `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`;
+  }
+  return clean;
+}
+
+function previewNewsImage(url){
+  let clean='';
+  try{clean=normalizeImageUrl(url);}catch(error){message(error.message||'URL foto tidak valid.','error');return;}
   if(!clean){$('imagePreview').removeAttribute('src');$('imagePreview').classList.add('hidden');return;}
-  try{const parsed=new URL(clean);if(!['http:','https:'].includes(parsed.protocol))throw new Error('URL foto harus diawali http:// atau https://');}
-  catch(error){message('URL foto tidak valid. Gunakan alamat gambar http/https.','error');return;}
+  $('imageUrlInput').value=clean;
   $('imagePreview').src=clean;$('imagePreview').classList.remove('hidden');
   $('imagePreview').onerror=()=>message('Foto tidak dapat dimuat dari sumber tersebut. Coba URL foto lain atau periksa izin hotlink dari situs sumber.','error');
   $('imagePreview').onload=()=>message('Pratinjau foto berhasil dimuat.','ok');
@@ -491,8 +511,8 @@ $('newsForm').addEventListener('submit',async event=>{
   if(!currentUser){message('Sesi admin tidak aktif. Silakan login kembali.','error');button.disabled=false;button.textContent='Simpan Berita';return;}
   try{
     const id=$('newsId').value;
-    const imageUrl=$('imageUrlInput').value.trim();
-    if(imageUrl){const parsed=new URL(imageUrl);if(!['http:','https:'].includes(parsed.protocol))throw new Error('URL foto harus menggunakan http:// atau https://.');}
+    const imageUrl=normalizeImageUrl($('imageUrlInput').value.trim());
+    $('imageUrlInput').value=imageUrl;
     if(!$('publishedAt').value)throw new Error('Pilih tanggal publikasi terlebih dahulu.');
     const date=new Date($('publishedAt').value+'T12:00:00');
     if(Number.isNaN(date.getTime()))throw new Error('Tanggal publikasi tidak valid.');

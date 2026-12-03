@@ -24,6 +24,22 @@ main{min-height:70vh}.page{display:none}.page.active{display:block;animation:ent
 @media(max-width:980px){.nav{display:none;position:absolute;left:0;right:0;top:100%;background:white;padding:10px 20px 18px;border-top:1px solid var(--line);box-shadow:0 12px 20px #102e2615;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav button{text-align:left}.nav .contact{margin:5px 0}.hamb{display:block;margin-left:auto}.quick-grid{grid-template-columns:repeat(2,1fr)}.quick:nth-child(2){border-right:0}.quick:nth-child(-n+2){border-bottom:1px solid var(--line)}.news-grid{grid-template-columns:1fr 1fr}.news-card.feature{grid-column:span 2}.band-grid{grid-template-columns:1fr 1fr}.band-grid>div:first-child{grid-column:span 2}.content-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.utility .wrap{padding:7px 16px}.utility .wrap span:last-child{display:none}.head{padding:10px 16px;gap:8px}.brand{min-width:0;gap:7px}.brand img{width:36px;height:36px}.brand img:nth-child(2){width:34px;height:34px}.brand .name{font-size:10px}.brand small{font-size:7px}.container{padding:0 17px}.hero{min-height:570px;background-position:58% center}.hero-content{padding:58px 20px}.hero h1{font-size:37px}.hero p{font-size:13px}.hero-meta{gap:13px;margin-top:32px}.meta-item strong{font-size:12px}.meta-item span{font-size:9px}.quick-grid{gap:0}.quick{padding:14px 12px;min-height:116px}.quick span{font-size:10px}.section{padding:48px 0}.section-head{display:block}.section-head p{margin-top:10px}.news-grid{grid-template-columns:1fr}.news-card.feature{grid-column:auto}.news-card.feature img,.news-card img{height:205px}.split{grid-template-columns:1fr;gap:22px}.photo-panel img{height:270px}.copy h2{font-size:28px}.feature-list{gap:0}.band-grid{grid-template-columns:1fr 1fr;gap:18px}.band-grid>div:first-child{grid-column:span 2}.stat strong{font-size:25px}.page-banner{padding:40px 0}.page-banner h1{font-size:31px}.content-grid,.gallery,.contact-grid{grid-template-columns:1fr}.gallery img{height:215px}.org-branches,.org-sections{grid-template-columns:1fr}.org-line{height:20px}.org-top{min-width:0;width:100%}.foot-grid{grid-template-columns:1fr;gap:10px}.copyright{display:block}.copyright span{display:block;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Detail berita */
+.news-card{cursor:pointer}
+.news-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.news-modal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto;background:rgba(7,20,35,.72)}
+.news-modal.open{display:flex}
+.news-modal-panel{position:relative;width:min(820px,100%);margin:auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.news-modal-close{position:sticky;top:12px;float:right;margin:12px 12px -52px 0;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(11,35,64,.88);color:#fff;font-size:25px;cursor:pointer}
+.news-modal-image{display:block;width:100%;max-height:420px;object-fit:cover}
+.news-modal-content{padding:30px clamp(20px,5vw,46px) 38px}
+.news-modal-content h2{font-family:Manrope,sans-serif;font-size:clamp(24px,4vw,34px);line-height:1.25;color:var(--forest);margin:12px 0}
+.news-modal-meta{font-size:13px;color:var(--muted);margin-bottom:22px}
+.news-modal-body{font-size:16px;line-height:1.85;color:#344256;white-space:pre-wrap;overflow-wrap:anywhere}
+.news-modal-source{display:inline-block;margin-top:24px;color:var(--forest);font-weight:700;text-decoration:underline}
+@media(max-width:600px){.news-modal{padding:10px}.news-modal-panel{border-radius:12px}.news-modal-content{padding:22px 18px 28px}.news-modal-body{font-size:15px}}
+
 </style>
 
 <style>
@@ -117,6 +133,14 @@ function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 window.addEventListener('load',()=>{const id=location.hash.slice(1);if(id&&document.getElementById(id))showPage(id)});
 </script>
 
+
+<div class="news-modal" id="newsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+  <div class="news-modal-panel">
+    <button class="news-modal-close" id="newsModalClose" type="button" aria-label="Tutup">&times;</button>
+    <div id="newsModalContent"></div>
+  </div>
+</div>
+
 <script type="module">
 import { db, isFirebaseConfigured } from './firebase-client.js';
 import { collection, getDocs, query, where, doc, getDoc } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
@@ -124,7 +148,8 @@ const homeList=document.getElementById('home-news-list');
 const allList=document.getElementById('all-news-list');
 const esc=(v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateFmt=v=>{let d=v?.toDate?v.toDate():new Date(v||Date.now());return new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(d)};
-function card(n,featured=false){const image=n.imageUrl||'';const source=n.sourceUrl?`<a class="news-source" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener noreferrer">Sumber: ${esc(n.sourceName||'Media terkait')} ↗</a>`:'';const photoCredit=n.photoCredit?`<span class="date">Foto: ${esc(n.photoCredit)}</span>`:'';return `<article class="news-card ${featured?'feature':''}">${image?`<img src="${esc(image)}" alt="${esc(n.imageAlt||n.title)}" loading="lazy" onerror="this.hidden=true">`:''}<div class="news-body"><span class="tag">${esc(n.category||'Informasi')}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary||'')}</p><span class="date">${esc(dateFmt(n.publishedAt||n.createdAt))}</span>${photoCredit}${source}</div></article>`}
+function card(n,featured=false){const image=n.imageUrl||'';const source=n.sourceUrl?`<a class="news-source" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener noreferrer">Sumber: ${esc(n.sourceName||'Media terkait')} ↗</a>`:'';const photoCredit=n.photoCredit?`<span class="date">Foto: ${esc(n.photoCredit)}</span>`:'';return `<article class="news-card ${featured?'feature':''}" data-news-id="${esc(n.id)}" tabindex="0" role="button" aria-label="Baca berita: ${esc(n.title)}">${image?`<img src="${esc(image)}" alt="${esc(n.imageAlt||n.title)}" loading="lazy" onerror="this.hidden=true">`:''}<div class="news-body"><span class="tag">${esc(n.category||'Informasi')}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary||'')}</p><span class="date">${esc(dateFmt(n.publishedAt||n.createdAt))}</span>${photoCredit}${source}<span class="text-link">Baca selengkapnya →</span></div></article>`}
+
 
 function cmsPath(root,node){
   const parts=[];let current=node;
@@ -160,7 +185,27 @@ async function applySiteContent(){
   }catch(error){console.warn('Konten website belum dapat diperbarui dari CMS:',error);}
 }
 
-async function loadNews(){if(!isFirebaseConfigured){const msg='<p class="news-loading">CMS berita belum dihubungkan. Berita akan tampil setelah konfigurasi Firebase diaktifkan.</p>';homeList.innerHTML=msg;allList.innerHTML=msg;return;}try{const q=query(collection(db,'news'),where('status','==','published'));const snap=await getDocs(q);const news=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const da=a.publishedAt?.toMillis?.()??a.createdAt?.toMillis?.()??0;const dbb=b.publishedAt?.toMillis?.()??b.createdAt?.toMillis?.()??0;return dbb-da;});if(!news.length){homeList.innerHTML='<p class="news-loading">Belum ada berita yang dipublikasikan.</p>';allList.innerHTML=homeList.innerHTML;return;}homeList.innerHTML=news.slice(0,3).map((n,i)=>card(n,i===0)).join('');allList.innerHTML=news.map(n=>card(n)).join('');}catch(e){console.error(e);const msg='<p class="news-loading">Berita belum dapat dimuat. Silakan coba beberapa saat lagi.</p>';homeList.innerHTML=msg;allList.innerHTML=msg;}}
+const newsById=new Map();
+const newsModal=document.getElementById('newsModal');
+const newsModalContent=document.getElementById('newsModalContent');
+function openNewsDetail(id){
+  const n=newsById.get(id);if(!n)return;
+  const image=n.imageUrl?`<img class="news-modal-image" src="${esc(n.imageUrl)}" alt="${esc(n.imageAlt||n.title)}" onerror="this.hidden=true">`:'';
+  const body=(n.body||'').trim();
+  const articleText=body||n.summary||'Isi berita lengkap belum ditambahkan oleh pengelola.';
+  const source=n.sourceUrl?`<a class="news-modal-source" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener noreferrer">Baca sumber berita ↗</a>`:'';
+  newsModalContent.innerHTML=`${image}<div class="news-modal-content"><span class="tag">${esc(n.category||'Informasi')}</span><h2 id="newsModalTitle">${esc(n.title||'Berita')}</h2><div class="news-modal-meta">${esc(dateFmt(n.publishedAt||n.createdAt))}${n.photoCredit?' · Foto: '+esc(n.photoCredit):''}</div><div class="news-modal-body">${esc(articleText)}</div>${source}</div>`;
+  newsModal.classList.add('open');newsModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeNewsDetail(){newsModal.classList.remove('open');newsModal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+[homeList,allList].forEach(list=>{
+  list.addEventListener('click',e=>{if(e.target.closest('a'))return;const cardEl=e.target.closest('.news-card');if(cardEl)openNewsDetail(cardEl.dataset.newsId);});
+  list.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.news-card')){e.preventDefault();openNewsDetail(e.target.dataset.newsId);}});
+});
+document.getElementById('newsModalClose').addEventListener('click',closeNewsDetail);
+newsModal.addEventListener('click',e=>{if(e.target===newsModal)closeNewsDetail();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&newsModal.classList.contains('open'))closeNewsDetail();});
+async function loadNews(){if(!isFirebaseConfigured){const msg='<p class="news-loading">CMS berita belum dihubungkan. Berita akan tampil setelah konfigurasi Firebase diaktifkan.</p>';homeList.innerHTML=msg;allList.innerHTML=msg;return;}try{const q=query(collection(db,'news'),where('status','==','published'));const snap=await getDocs(q);const news=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const da=a.publishedAt?.toMillis?.()??a.createdAt?.toMillis?.()??0;const dbb=b.publishedAt?.toMillis?.()??b.createdAt?.toMillis?.()??0;return dbb-da;});newsById.clear();news.forEach(n=>newsById.set(n.id,n));if(!news.length){homeList.innerHTML='<p class="news-loading">Belum ada berita yang dipublikasikan.</p>';allList.innerHTML=homeList.innerHTML;return;}homeList.innerHTML=news.slice(0,3).map((n,i)=>card(n,i===0)).join('');allList.innerHTML=news.map(n=>card(n)).join('');}catch(e){console.error(e);const msg='<p class="news-loading">Berita belum dapat dimuat. Silakan coba beberapa saat lagi.</p>';homeList.innerHTML=msg;allList.innerHTML=msg;}}
 applySiteContent();
 loadNews();
 </script>

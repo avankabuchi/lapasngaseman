@@ -68,3 +68,8 @@ Koleksi yang digunakan adalah `news`; setiap berita harus memiliki
 `status: "published"` agar dapat dibaca oleh halaman publik. Firestore Rules
 membatasi penulisan berita hanya untuk admin aktif. Jangan membuka akses tulis
 Firestore kepada publik.
+
+
+## Menggunakan foto dari Google Drive
+
+Pada halaman Admin, tempel tautan berbagi Google Drive pada kolom foto dari tautan. Atur izin file menjadi **Siapa saja yang memiliki link — Pelihat**. Sistem mengubah tautan berbagi menjadi URL thumbnail agar dapat ditampilkan sebagai foto berita maupun foto pada editor konten website. Tautan langsung dari layanan gambar lain tetap dapat digunakan.
