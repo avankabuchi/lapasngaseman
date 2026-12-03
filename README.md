@@ -1,25 +1,48 @@
 # Website Lapas Kelas IIA Ngaseman
 
-## Isi paket
+## Fitur
+- Website publik (`index.html`) dengan berita dari Cloud Firestore.
+- CMS admin (`admin.html`) dengan Firebase Authentication, Firestore, dan Firebase Storage.
+- Impor berita awal dari sumber berita terverifikasi melalui tombol **Impor Berita Terverifikasi** di CMS.
+- Foto berita memakai URL gambar yang berasal dari artikel sumber yang sama, disertai kredit foto dan tautan sumber.
+- Admin dapat mengedit berita impor, mengganti foto, atau menghapus berita.
 
-- `index.html` — website publik dan bagan organisasi.
-- `admin.html` — CMS untuk membuat berita, mengunggah foto, dan memperbarui konten website.
-- `firebase-client.js` dan `firebase-config.js` — koneksi aplikasi ke Firebase.
-- `firestore.rules` dan `storage.rules` — aturan akses Firestore dan Firebase Storage.
-- `api/extract-image.js` — fitur opsional untuk mencari foto utama dari halaman artikel.
+## Berita awal yang disediakan
+Paket ini memuat lima berita yang diringkas dari pemberitaan:
+1. Radar Jember, 18 November 2026 — pembekalan peserta Pemagangan Nasional.
+2. Radar Jember, 4 November 2026 — panen caisim untuk ketahanan pangan.
+3. Radar Jember, 4 November 2026 — Kalapas menyapa warga binaan di blok hunian.
+4. Radar Jember, 27 Oktober 2026 — penutupan Pelatihan Kepemimpinan Nasional.
+5. Ditjenpas / Lapas Semarang, 11 Oktober 2026 — pemindahan warga binaan; sepuluh orang ditempatkan di Lapas Ngaseman.
 
-## Berita dan foto
+Setiap berita memiliki URL artikel dan URL foto yang sesuai dengan artikel sumber. Berita kelima merupakan berita terkait penempatan di Ngaseman, bukan laporan kegiatan internal Lapas Ngaseman.
 
-Petugas dapat memilih foto dari perangkat atau menyeretnya ke area unggah pada CMS. Foto JPEG, PNG, dan WebP akan dikecilkan di browser hingga maksimal 1.200 piksel, dioptimalkan sebagai WebP atau JPEG, lalu disimpan di Firebase Storage. Foto awal dibatasi 20 MB. URL gambar dan URL artikel tetap tersedia untuk foto yang di-host di situs lain.
+## Cara memasukkan berita ke Firebase
+1. Pastikan Firebase project `lapas-ngaseman` aktif dan konfigurasi pada `firebase-config.js` sesuai project Anda.
+2. Pastikan Firebase Authentication (Email/Password), Cloud Firestore, dan Firebase Storage telah diaktifkan.
+3. Publikasikan `firestore.rules` dan `storage.rules` ke Firebase Console.
+4. Pastikan akun admin sudah dibuat di Firebase Authentication dan dokumen `admins/{UID}` tersedia dengan `active: true` dan `role: "admin"`.
+5. Deploy seluruh isi folder ini ke hosting (misalnya Vercel).
+6. Buka `/admin.html`, login dengan akun admin.
+7. Masuk menu **Kelola Berita**, lalu klik **Impor Berita Terverifikasi** dan konfirmasi.
+8. CMS akan menambahkan berita yang belum ada ke koleksi `news`. Berita dengan ID impor yang sudah ada akan dilewati, sehingga perubahan yang sudah dilakukan admin tidak ditimpa.
+9. Buka halaman utama dan periksa bagian Berita. Data publik diambil dari Firestore.
 
-Untuk mengaktifkan unggah foto, Firebase Storage harus aktif dan aturan pada `storage.rules` perlu dipublikasikan ke project Firebase. Login CMS memakai Firebase Authentication; akun admin harus memiliki dokumen `admins/{UID}` dengan `active: true` dan `role: "admin"`.
+## Catatan foto dan hak penggunaan
+Foto berita awal ditampilkan dari alamat gambar penerbit/sumber aslinya, bukan foto ilustrasi atau hasil pencarian yang tidak terkait. Kredit foto dan tautan artikel sumber ditampilkan pada kartu berita. Jika foto sumber tidak lagi tersedia atau penerbit membatasi hotlink, unduh foto melalui mekanisme yang diizinkan penerbit dan unggah ulang melalui CMS setelah memastikan hak penggunaan/izin publikasinya.
 
-## Hosting
+## Catatan Firebase
+- `firebase-config.js` berisi konfigurasi web Firebase, bukan private key.
+- Jangan pernah menambahkan service account private key ke file frontend.
+- Firestore Rules membatasi penulisan berita untuk admin aktif. Pengunjung hanya dapat membaca berita dengan `status: "published"`.
+- Foto yang diunggah admin melalui CMS disimpan ke Firebase Storage. Foto sumber pada berita impor awal tetap memakai URL sumber aslinya.
+- Pastikan domain website tercantum pada Authorized domains di Firebase Authentication.
 
-Unggah isi folder ini ke root website. Fitur CMS publikasi berita dan unggah foto memakai Firebase. Tombol pencarian foto otomatis dari artikel memakai fungsi `api/extract-image.js` dan memerlukan hosting yang mendukung fungsi serverless Vercel. Jika hosting tidak mendukung fungsi tersebut, petugas masih dapat mengunggah foto langsung atau menempel URL gambar.
-
-Setelah perubahan dipasang, pastikan domain website diizinkan pada pengaturan Firebase Authentication. Perbarui aturan Firebase hanya jika aturan di project belum sesuai dengan file aturan yang disertakan.
-
-## Struktur organisasi
-
-Nama jabatan, nama pejabat, gelar, dan NIP pada halaman publik ditranskripsikan dari foto papan organisasi yang diberikan. Cocokkan kembali dengan daftar pejabat atau dokumen terbaru sebelum publikasi.
+## Struktur utama
+- `index.html` — website publik.
+- `admin.html` — CMS admin.
+- `firebase-config.js` — konfigurasi Firebase.
+- `firebase-client.js` — inisialisasi Firebase.
+- `seed-news.js` — data berita awal dan URL foto sumber.
+- `firestore.rules`, `storage.rules` — aturan akses Firebase.
+- `api/extract-image.js` — fungsi opsional untuk mengambil foto utama dari halaman artikel.

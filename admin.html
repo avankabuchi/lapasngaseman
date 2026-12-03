@@ -62,7 +62,7 @@
       <section class="tab-view" id="tab-news">
         <div class="page-intro"><div><span class="eyebrow">PUBLIKASI</span><h2>Kelola Berita</h2><p>Tambahkan berita baru atau perbarui berita yang sudah ada.</p></div><button id="newNewsShortcut" class="btn gold" type="button">＋ Berita Baru</button></div>
         <div class="panel"><div class="row between"><div><h2 id="formHeading">Tambah Berita Baru</h2><p class="muted">Berita yang berstatus “Dipublikasikan” akan tampil otomatis di halaman Beranda dan Berita.</p></div><button id="resetForm" class="btn light">Berita Baru</button></div><form id="newsForm"><input type="hidden" id="newsId"><div class="field"><label>Judul berita *</label><input id="title" maxlength="180" required placeholder="Contoh: Lapas Ngaseman Gelar Kegiatan Pembinaan..."></div><div class="grid"><div class="field"><label>Kategori *</label><input id="category" maxlength="60" required placeholder="Kegiatan, Pembinaan, Layanan..."></div><div class="field"><label>Tanggal publikasi *</label><input id="publishedAt" type="date" required></div></div><div class="field"><label>Ringkasan berita *</label><textarea id="summary" maxlength="500" required placeholder="Ringkasan singkat yang tampil pada kartu berita."></textarea></div><div class="field"><label>Isi berita lengkap</label><textarea id="body" placeholder="Tuliskan isi berita. Paragraf dipisahkan dengan baris baru."></textarea></div><div class="grid"><div class="field"><label>Foto berita</label><div class="upload-box" id="imageDropzone"><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="upload-icon">↑</div><strong>Tarik foto ke sini atau pilih dari perangkat</strong><p>Foto JPEG, PNG, atau WebP. Foto akan diperkecil otomatis agar unggahan lebih cepat.</p><button class="btn light" id="chooseImage" type="button">Pilih Foto</button></div><div class="upload-progress hidden" id="uploadProgressWrap"><progress id="uploadProgress" max="100" value="0"></progress><small id="uploadProgressLabel">Menyiapkan foto…</small></div><img id="imagePreview" class="preview hidden" alt="Pratinjau foto berita"><label style="margin-top:14px">Kredit foto (opsional)</label><input id="photoCredit" maxlength="120" placeholder="Sumber foto / dokumentasi"></div><div class="field"><label>Foto dari tautan (opsional)</label><input id="imageUrlInput" type="url" placeholder="Tempel alamat gambar https://..."><p class="muted">Gunakan ini bila foto tersimpan di situs lain. Foto yang diunggah melalui tombol di samping lebih mudah dikelola dan ditampilkan stabil.</p><label style="margin-top:14px">URL artikel sumber (opsional)</label><input id="sourceUrl" type="url" placeholder="https://contoh-situs-berita.go.id/artikel"><button class="btn light" type="button" id="fetchSourceImage" style="margin-top:9px;width:100%">Cari Foto dari Artikel</button><p class="muted">Jika situs menyediakan foto utama, CMS akan menambahkannya ke pratinjau.</p></div></div><div class="grid"><div class="field"><label>Teks alternatif foto</label><input id="imageAlt" maxlength="160" placeholder="Deskripsi singkat foto"></div><div class="field"><label>Status</label><select id="status"><option value="draft">Simpan sebagai draf</option><option value="published">Publikasikan</option></select></div></div><div class="row"><button class="btn gold" type="submit" id="saveBtn">Simpan Berita</button><button class="btn light" type="button" id="cancelEdit">Batal</button></div></form></div>
-        <div class="panel news-list-panel"><div class="row between"><div><h2>Daftar Berita</h2><p class="muted">Kelola berita yang sudah dibuat oleh seluruh petugas admin.</p></div><button class="btn light" id="refresh">Muat Ulang</button></div><div class="field"><input id="newsSearch" type="search" placeholder="Cari judul atau kategori berita…"></div><div id="newsList" class="muted">Memuat daftar berita…</div></div>
+        <div class="panel news-list-panel"><div class="row between"><div><h2>Daftar Berita</h2><p class="muted">Kelola berita yang sudah dibuat oleh seluruh petugas admin.</p></div><div class="row"><button class="btn gold" id="importSeedNews" type="button">＋ Impor Berita Terverifikasi</button><button class="btn light" id="refresh">Muat Ulang</button></div></div><div class="field"><input id="newsSearch" type="search" placeholder="Cari judul atau kategori berita…"></div><div id="newsList" class="muted">Memuat daftar berita…</div></div>
       </section>
       <section class="tab-view" id="tab-content">
         <div class="page-intro"><div><span class="eyebrow">PENGELOLAAN HALAMAN</span><h2>Konten Website</h2><p>Perbarui informasi yang ditampilkan pada halaman publik.</p></div></div>
@@ -78,6 +78,7 @@
 </section></main>
 <script type="module">
 import {app,auth,db,storage,isFirebaseConfigured} from './firebase-client.js';
+import {seedNews} from './seed-news.js';
 import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
 import {collection,doc,getDoc,getDocs,addDoc,updateDoc,deleteDoc,setDoc,serverTimestamp,Timestamp} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 import {ref,deleteObject,getDownloadURL,uploadBytesResumable} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js';
@@ -153,6 +154,39 @@ async function enterAdmin(user){
     console.error('Pemeriksaan admin gagal:',error);
     showLogin();
     message('Login Firebase berhasil, tetapi verifikasi hak admin gagal: '+firebaseError(error),'error');
+  }
+}
+
+
+async function importVerifiedNews(){
+  const button=$('importSeedNews');
+  if(!currentUser){message('Silakan login sebagai admin terlebih dahulu.','error');return;}
+  if(!confirm('Impor berita pilihan dari sumber yang telah diverifikasi ke Firebase? Berita yang sudah ada tidak akan ditimpa.'))return;
+  button.disabled=true;button.textContent='Mengimpor berita…';
+  let added=0,skipped=0;
+  try{
+    for(const item of seedNews){
+      const target=doc(db,'news',item.id);
+      const existing=await getDoc(target);
+      if(existing.exists()){skipped++;continue;}
+      const {id,...data}=item;
+      await setDoc(target,{
+        ...data,
+        sourceName:item.sourceUrl.includes('radarjember.jawapos.com')?'Radar Jember':'Ditjenpas / Lapas Semarang',
+        publishedAt:Timestamp.fromDate(new Date(item.publishedAt+'T12:00:00')),
+        createdAt:serverTimestamp(),
+        updatedAt:serverTimestamp(),
+        importedFromSource:true
+      });
+      added++;
+    }
+    message(`Impor selesai: ${added} berita ditambahkan, ${skipped} berita dilewati karena sudah ada. Foto menggunakan gambar dari artikel sumber.`, 'ok');
+    await refreshList();
+  }catch(error){
+    console.error('Impor berita sumber gagal:',error);
+    message('Impor berita gagal: '+firebaseError(error),'error');
+  }finally{
+    button.disabled=false;button.textContent='＋ Impor Berita Terverifikasi';
   }
 }
 
@@ -492,6 +526,7 @@ function openAdminTab(name){
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>openAdminTab(b.dataset.tab)));
 document.querySelectorAll('[data-go-tab]').forEach(b=>b.addEventListener('click',()=>openAdminTab(b.dataset.goTab)));
 $('newNewsShortcut')?.addEventListener('click',()=>{reset();$('newsForm').scrollIntoView({behavior:'smooth',block:'start'});});
+$('importSeedNews')?.addEventListener('click',importVerifiedNews);
 $('newsSearch')?.addEventListener('input',()=>{
   const q=$('newsSearch').value.trim().toLocaleLowerCase('id');
   $('newsList').querySelectorAll('.newsrow').forEach(row=>row.classList.toggle('hidden',!row.textContent.toLocaleLowerCase('id').includes(q)));
