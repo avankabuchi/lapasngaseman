@@ -81,3 +81,14 @@ Pada halaman Admin, tempel tautan berbagi Google Drive pada kolom foto dari taut
 - Tombstone pada `deletedNews` membuat berita bawaan yang telah dihapus dilewati oleh fitur impor manual, sehingga tidak muncul kembali.
 - Setelah memperbarui website, publikasikan ulang `firestore.rules` dari paket ini ke Firebase Console agar admin dapat membaca dan menulis koleksi `deletedNews`.
 - Berita bawaan yang sebelumnya sempat muncul kembali karena perilaku versi lama perlu dihapus sekali lagi setelah versi baru dan rules diterapkan.
+
+
+## Preview foto saat berita dibagikan ke WhatsApp dan media sosial
+
+- Tautan berita menggunakan format `/berita/{ID_DOKUMEN}`.
+- `vercel.json` mengarahkan rute tersebut ke `api/share.js`.
+- Fungsi server mengambil dokumen berita yang berstatus `published` dari Firestore REST API, lalu menghasilkan metadata Open Graph dan Twitter Card (`og:title`, `og:description`, `og:image`, dan lainnya) di HTML awal. Cara ini diperlukan karena crawler WhatsApp dan media sosial umumnya tidak menjalankan JavaScript halaman.
+- Saat tautan dibuka oleh pengunjung melalui browser, halaman metadata mengarahkan pengunjung ke halaman detail berita di website.
+- Saat website dibuka dari localhost melalui Live Server, tombol berbagi tetap membuat tautan ke domain publik Vercel agar dapat diakses penerima.
+- Untuk pengujian endpoint serverless secara lokal, gunakan `vercel dev`; Live Server saja tidak menjalankan fungsi di folder `api/` maupun rewrite pada `vercel.json`.
+- Setelah deploy, gunakan URL berita baru dari tombol Bagikan. Preview lama pada WhatsApp dapat tersimpan di cache; gunakan Facebook Sharing Debugger untuk meminta crawler mengambil ulang metadata jika diperlukan.

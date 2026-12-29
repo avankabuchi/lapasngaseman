@@ -250,11 +250,17 @@ const latestSidebar=document.getElementById('news-latest-sidebar');
 const relatedGrid=document.getElementById('news-related-grid');
 
 function newsUrl(id){
-  const url=new URL(location.href);
-  url.hash='';
-  url.searchParams.set('berita',id);
-  url.searchParams.delete('halaman');
-  return url.toString();
+  // Saat diuji melalui Live Server, tautan berbagi tetap mengarah ke website publik.
+  const localHost=['localhost','127.0.0.1'].includes(location.hostname);
+  const base=localHost?'https://lapaskelas2angasemannusakambangan.vercel.app':location.origin;
+  return `${base}/berita/${encodeURIComponent(id)}`;
+}
+function currentNewsId(){
+  const queryId=new URLSearchParams(location.search).get('berita');
+  if(queryId)return queryId;
+  const match=location.pathname.match(/^\/berita\/([^/]+)\/?$/);
+  if(!match)return null;
+  try{return decodeURIComponent(match[1]);}catch{return match[1];}
 }
 function updateNewsMeta(n){
   document.title=`${n.title||'Berita'} | Lapas Kelas IIA Ngaseman`;
@@ -301,8 +307,8 @@ function renderRelatedNews(currentId){
   relatedGrid.innerHTML=latest.slice(0,3).map(relatedNewsCard).join('')||'<p class="news-loading">Belum ada berita lainnya.</p>';
 }
 
-function showNewsPage(pushHistory=true){
-  const id=new URLSearchParams(location.search).get('berita');
+function showNewsPage(pushHistory=true,requestedId=null){
+  const id=requestedId||currentNewsId();
   const n=newsById.get(id);
   if(!n)return;
   if(pushHistory)history.pushState({newsId:id},'',newsUrl(id));
@@ -342,11 +348,8 @@ function showNewsPage(pushHistory=true){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function openNewsDetail(id){
-  const url=new URL(location.href);
-  url.searchParams.set('berita',id);
-  url.searchParams.delete('halaman');
-  history.pushState({newsId:id},'',url.toString());
-  showNewsPage(false);
+  history.pushState({newsId:id},'',newsUrl(id));
+  showNewsPage(false,id);
 }
 function closeNewsDetail(){
   const url=new URL(location.href);
@@ -385,13 +388,13 @@ document.getElementById('news-detail-back').addEventListener('click',e=>{
   e.preventDefault();closeNewsDetail();
 });
 window.addEventListener('popstate',()=>{
-  const id=new URLSearchParams(location.search).get('berita');
-  if(id && newsById.has(id)){showNewsPage(false);return;}
+  const id=currentNewsId();
+  if(id && newsById.has(id)){showNewsPage(false,id);return;}
   document.title='Lapas Kelas IIA Ngaseman | Portal Resmi';
   const page=new URLSearchParams(location.search).get('halaman');
   showPage(page==='berita'?'berita':'beranda');
 });
-async function loadNews(){if(!isFirebaseConfigured){const msg='<p class="news-loading">CMS berita belum dihubungkan. Berita akan tampil setelah konfigurasi Firebase diaktifkan.</p>';homeList.innerHTML=msg;allList.innerHTML=msg;return;}try{const q=query(collection(db,'news'),where('status','==','published'));const snap=await getDocs(q);const news=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const da=a.publishedAt?.toMillis?.()??a.createdAt?.toMillis?.()??0;const dbb=b.publishedAt?.toMillis?.()??b.createdAt?.toMillis?.()??0;return dbb-da;});newsById.clear();news.forEach(n=>newsById.set(n.id,n));if(!news.length){homeList.innerHTML='<p class="news-loading">Belum ada berita yang dipublikasikan.</p>';allList.innerHTML=homeList.innerHTML;return;}homeList.innerHTML=news.slice(0,3).map((n,i)=>card(n,i===0)).join('');allList.innerHTML=news.map(n=>card(n)).join('');const requestedId=new URLSearchParams(location.search).get('berita');if(requestedId&&newsById.has(requestedId)){showNewsPage(false);}}catch(e){console.error(e);const msg='<p class="news-loading">Berita belum dapat dimuat. Silakan coba beberapa saat lagi.</p>';homeList.innerHTML=msg;allList.innerHTML=msg;}}
+async function loadNews(){if(!isFirebaseConfigured){const msg='<p class="news-loading">CMS berita belum dihubungkan. Berita akan tampil setelah konfigurasi Firebase diaktifkan.</p>';homeList.innerHTML=msg;allList.innerHTML=msg;return;}try{const q=query(collection(db,'news'),where('status','==','published'));const snap=await getDocs(q);const news=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const da=a.publishedAt?.toMillis?.()??a.createdAt?.toMillis?.()??0;const dbb=b.publishedAt?.toMillis?.()??b.createdAt?.toMillis?.()??0;return dbb-da;});newsById.clear();news.forEach(n=>newsById.set(n.id,n));if(!news.length){homeList.innerHTML='<p class="news-loading">Belum ada berita yang dipublikasikan.</p>';allList.innerHTML=homeList.innerHTML;return;}homeList.innerHTML=news.slice(0,3).map((n,i)=>card(n,i===0)).join('');allList.innerHTML=news.map(n=>card(n)).join('');const requestedId=currentNewsId();if(requestedId&&newsById.has(requestedId)){showNewsPage(false,requestedId);}}catch(e){console.error(e);const msg='<p class="news-loading">Berita belum dapat dimuat. Silakan coba beberapa saat lagi.</p>';homeList.innerHTML=msg;allList.innerHTML=msg;}}
 applySiteContent();
 loadNews();
 </script>

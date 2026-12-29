@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/berita/:id",
+      "destination": "/api/share?id=:id"
+    }
+  ]
+}
