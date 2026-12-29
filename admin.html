@@ -1,5 +1,5 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Berita | Lapas Ngaseman</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><style>
-:root{--navy:#143d36;--blue:#315b4d;--gold:#cfb277;--ink:#1c2b30;--muted:#687872;--line:#e1e7e4;--paper:#f4f6f2;--white:#fff;--red:#b42318;--green:#16804d;--shadow:0 10px 26px rgba(17,42,36,.06)}
+:root{--navy:#102b50;--blue:#1763b5;--gold:#d9a441;--ink:#17283d;--muted:#64748b;--line:#e2eaf3;--paper:#f3f7fc;--white:#fff;--red:#b42318;--green:#16804d;--shadow:0 10px 26px rgba(17,42,36,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .top{background:linear-gradient(110deg,#071b3b,#1555a5);color:#fff;padding:15px 4vw;display:flex;justify-content:space-between;align-items:center;gap:16px}.top h1{font:800 17px Manrope;margin:0}.top p{margin:4px 0 0;color:#d5e1f0;font-size:12px}.wrap{max-width:100%;margin:0;padding:0 0 30px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;box-shadow:var(--shadow);margin-bottom:18px}.panel h2,.login h2{font:800 21px Manrope;color:var(--navy);margin:0 0 7px}.panel h3{font:800 16px Manrope;color:var(--navy);margin:0 0 6px}.muted{color:var(--muted);font-size:13px;line-height:1.65}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:700;font-size:13px;margin:0 0 7px;color:#34465d}input,textarea,select{width:100%;border:1px solid #d9e2ed;border-radius:10px;padding:12px 13px;font-size:13px;background:#fff;color:var(--ink);outline:none;transition:border .18s,box-shadow .18s}input:focus,textarea:focus,select:focus{border-color:#6a9bd7;box-shadow:0 0 0 3px #1756a515}textarea{min-height:130px;resize:vertical}.field{margin-bottom:15px}
@@ -36,6 +36,105 @@
 @media(max-width:620px){.editor-toolbar{grid-template-columns:1fr}.workspace-head{padding-bottom:14px}.workspace-head h2{font-size:20px}#saveSiteContent{width:100%}}
 @media(max-width:900px){.admin-layout{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;gap:5px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.side-brand{padding:0 8px 0 0;margin-right:6px;border-right:1px solid var(--line)}.brand-mark{width:34px;height:34px}.side-brand b{font-size:10px}.side-brand small{font-size:8px}.side-label,.side-foot{display:none}.side-link{white-space:nowrap;padding:10px;font-size:11px}.workspace{padding:22px 18px}.workspace-head{margin-bottom:18px}}
 @media(max-width:620px){.top{padding:13px 16px}.top h1{font-size:14px}.top p{font-size:10px}.workspace{padding:18px 13px}.workspace-head{align-items:flex-start;flex-direction:column}.workspace-head h2{font-size:20px}.head-actions{width:100%}.head-actions .btn{flex:1}.welcome-card{padding:24px 21px;min-height:205px}.welcome-graphic{right:-15px;font-size:180px}.stat-grid{grid-template-columns:1fr;gap:9px}.stat-card{padding:14px}.quick-actions{grid-template-columns:1fr}.page-intro{align-items:flex-start;flex-direction:column}.page-intro .btn{width:100%}.grid,.editor-fields{grid-template-columns:1fr}.panel{padding:17px}.newsrow{grid-template-columns:58px minmax(0,1fr);gap:10px}.newsrow img{width:58px;height:56px}.newsrow .actions{grid-column:1/-1;justify-content:flex-start}.newsrow .actions .btn{flex:1}.row.between{align-items:flex-start}.login{margin:25px 14px}.login h2{font-size:20px}}
+
+/* Admin visual refresh: blue institutional dashboard */
+body{background:#f1f6fc;color:#17283d}
+.top{background:linear-gradient(115deg,#08284f 0%,#135aa6 62%,#2879ca 100%);padding:17px clamp(18px,4vw,54px);box-shadow:0 5px 20px #0b32651a}
+.top h1{font-size:16px;letter-spacing:.01em}.top p{color:#dceaff}
+.admin-layout{grid-template-columns:252px minmax(0,1fr);min-height:calc(100vh - 70px)}
+.sidebar{background:#fff;border-right:1px solid #e0e9f4;padding:25px 17px;box-shadow:5px 0 22px #183b6310}
+.brand-mark{border-radius:13px;background:linear-gradient(145deg,#0b315f,#2478c8);color:#fff;box-shadow:0 6px 14px #1559a533}
+.side-link{border-radius:12px;padding:12px 14px;color:#5e7088;transition:.2s}
+.side-link:hover,.side-link.active{background:#eaf3ff;color:#145ca9;box-shadow:inset 3px 0 #1763b5}
+.side-link span{font-size:18px}
+.workspace{padding:34px clamp(20px,3.5vw,52px);max-width:1600px;width:100%;margin:0 auto}
+.workspace-head{padding:0 0 22px;border-bottom:1px solid #dce7f3;margin-bottom:26px}
+.workspace-head h2{font-size:26px;letter-spacing:-.03em;color:#102b50}
+.workspace-head p{font-size:13px;color:#667b95}
+.panel,.stat-card,.quick-panel{border:1px solid #e0e9f4;border-radius:17px;box-shadow:0 8px 28px #1b47700c}
+.welcome-card{background:linear-gradient(115deg,#092b55,#1767b8 72%,#3988d3);border-radius:20px;box-shadow:0 15px 34px #1259a51e}
+.welcome-kicker{color:#f8d98d}.stat-icon.blue{background:#e9f2ff;color:#1763b5}
+.btn{background:linear-gradient(135deg,#1763b5,#287bd0);border-radius:11px;box-shadow:0 4px 10px #1763b51c}
+.btn.gold{background:linear-gradient(135deg,#e5b34e,#cf922b);color:#17283d}
+.btn.light{background:#eaf3ff;color:#155ba8;box-shadow:none}
+.btn.red{background:#fff0ef;box-shadow:none}
+input,textarea,select{border-color:#d7e3f0;border-radius:11px;padding:12px 14px}
+input:focus,textarea:focus,select:focus{border-color:#3987d2;box-shadow:0 0 0 3px #1763b51a}
+.status{border:1px solid #d7e8fb;border-radius:12px;background:#edf6ff;color:#14569a}
+.status.ok{background:#ecf9f1;color:#187344;border-color:#d0efdc}
+.status.error{background:#fff1f0;color:#b42318;border-color:#f7d8d5}
+.editor-toolbar{grid-template-columns:minmax(0,1fr) minmax(240px,390px);padding:19px 21px;background:linear-gradient(120deg,#f4f8ff,#fff);border:1px solid #dce9f7;border-radius:15px}
+.editor-toolbar strong{font-size:14px;color:#102b50}
+.editor-group{border:1px solid #dce7f2;border-radius:15px;margin:14px 0;box-shadow:0 5px 16px #1b477008}
+.editor-group summary{background:#f5f9ff;padding:17px 19px;color:#153c68;border-bottom:1px solid transparent}
+.editor-group[open] summary{border-bottom-color:#e1eaf4;background:#edf5ff}
+.editor-group summary:before{content:'▦';color:#1763b5}
+.editor-fields{padding:18px;background:#fff;gap:14px}
+.editor-field{padding:14px;border:1px solid #e5edf6;border-radius:13px;background:#fbfdff}
+.editor-field label{font-size:12px;color:#183a60}
+.editor-field input,.editor-field textarea{background:#fff}
+.editor-field textarea{min-height:88px}
+.editor-field .field-hint{display:block;color:#73859b;font-size:10px;line-height:1.5;margin-top:7px}
+.cms-image-preview{display:block;width:100%;max-width:280px;height:135px;object-fit:cover;border-radius:10px;margin-top:10px;border:1px solid #dce7f2;background:#edf3f9}
+.cms-link-preview{display:block;overflow-wrap:anywhere;color:#1763b5!important;margin-top:8px}
+#saveSiteContent{min-width:260px;padding:13px 20px}
+.page-intro{display:none!important}
+@media(max-width:900px){.admin-layout{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;gap:5px;padding:8px 12px;border-right:0;border-bottom:1px solid #dce7f2;overflow-x:auto}.workspace{padding:24px 18px}}
+@media(max-width:620px){.top{padding:13px 16px}.top h1{font-size:13px}.workspace{padding:18px 13px}.workspace-head h2{font-size:21px}.editor-toolbar{grid-template-columns:1fr}.editor-fields{grid-template-columns:1fr;padding:12px}.editor-field{padding:12px}#saveSiteContent{width:100%;min-width:0}}
+
+/* Redesain area Konten Website: editor menyerupai halaman publik */
+#tab-content{padding-bottom:34px}
+#tab-content .content-page-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:225px;padding:34px 42px;margin:0 0 25px;overflow:hidden;border-radius:22px;background:linear-gradient(118deg,#082b57 0%,#145da8 62%,#287bc2 100%);color:#fff;box-shadow:0 16px 36px rgba(14,65,119,.16)}
+#tab-content .content-page-hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:-220px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff08}
+#tab-content .content-hero-copy{position:relative;z-index:1;max-width:660px}
+#tab-content .content-page-hero .eyebrow{color:#b8d9ff;letter-spacing:1.8px}
+#tab-content .content-page-hero h2{font:800 clamp(25px,3vw,34px) Manrope;margin:9px 0 8px;color:#fff}
+#tab-content .content-page-hero p{margin:0;color:#d9eaff;font-size:14px;line-height:1.7}
+#tab-content .content-hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:23px}
+#tab-content .content-live{display:inline-flex;align-items:center;gap:8px;color:#e2f0ff;font-size:12px;font-weight:700}
+#tab-content .content-live i{width:8px;height:8px;border-radius:50%;background:#70e2ae;box-shadow:0 0 0 4px #70e2ae25}
+#tab-content .content-hero-art{position:relative;z-index:1;width:190px;height:150px;flex:0 0 190px;display:grid;place-items:center}
+#tab-content .art-window{width:158px;height:118px;background:#fff;border:5px solid #ffffff55;border-radius:12px;transform:rotate(5deg);box-shadow:0 16px 35px #031b3c55;overflow:hidden}
+#tab-content .art-window-top{height:17px;background:#eaf2fb;display:flex;align-items:center;gap:4px;padding:0 7px}
+#tab-content .art-window-top i{width:5px;height:5px;border-radius:50%;background:#8baed1}
+#tab-content .art-window-body{padding:10px}
+#tab-content .art-window-body b{display:block;width:65%;height:8px;background:#1d5d9e;border-radius:4px;margin-bottom:8px}
+#tab-content .art-window-body span{display:block;width:90%;height:4px;background:#d7e3f0;border-radius:3px;margin:4px 0}
+#tab-content .art-window-image{height:33px;margin-top:8px;border-radius:5px;background:linear-gradient(120deg,#c5def5,#5f9ed5)}
+#tab-content .art-bubble{position:absolute;right:0;bottom:4px;width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:#f4bd55;color:#173c68;font-size:21px;box-shadow:0 8px 20px #031b3c44}
+#tab-content .content-workspace{background:#fff;border:1px solid #e1eaf4;border-radius:19px;padding:26px;box-shadow:0 12px 32px rgba(17,42,76,.045)}
+#tab-content .content-section-heading{display:flex;justify-content:space-between;gap:15px;margin-bottom:19px}
+#tab-content .content-section-heading .eyebrow{color:#2672b8}
+#tab-content .content-section-heading h3{font:800 20px Manrope;color:#102f55;margin:6px 0}
+#tab-content .content-section-heading p{font-size:13px;color:#718198;margin:0;line-height:1.65}
+#tab-content .content-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,350px);gap:16px;align-items:center;padding:15px;margin-bottom:17px;background:#f4f8fd;border:1px solid #e4edf7;border-radius:13px}
+#tab-content .content-tip{display:flex;align-items:center;gap:11px}
+#tab-content .tip-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;background:#e1efff;color:#1763b5;font-size:17px}
+#tab-content .content-tip strong{font-size:12px;color:#193d66}
+#tab-content .content-tip p{font-size:11px;color:#74849a;margin:3px 0 0;line-height:1.5}
+#tab-content .content-tools input{background:#fff}
+#tab-content #siteEditorStatus{max-width:none;margin:0 0 15px}
+#tab-content .site-page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#tab-content .editor-group{margin:0;border:1px solid #e0e9f3;border-radius:14px;box-shadow:0 5px 16px rgba(21,56,91,.035);background:#fff;transition:border-color .18s,box-shadow .18s}
+#tab-content .editor-group:hover{border-color:#b8d2ec;box-shadow:0 8px 20px rgba(21,56,91,.07)}
+#tab-content .editor-group summary{padding:17px 18px;background:linear-gradient(100deg,#f5f9fe,#fff);font:800 14px Manrope;color:#153c67}
+#tab-content .editor-group summary:before{content:"▣";display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#e5f1ff;color:#1763b5;font-size:14px}
+#tab-content .editor-group[open] summary{border-bottom:1px solid #e7eef6;background:#f7faff}
+#tab-content .editor-fields{grid-template-columns:1fr;padding:15px;gap:11px}
+#tab-content .editor-field{padding:12px;border:1px solid #edf1f6;border-radius:11px;background:#fbfdff}
+#tab-content .editor-field:focus-within{border-color:#8bb7e5;background:#fff;box-shadow:0 0 0 3px #1763b510}
+#tab-content .editor-field label{font-size:12px;color:#24496f;margin-bottom:7px}
+#tab-content .editor-field input,#tab-content .editor-field textarea{border-color:#dce6f0;background:#fff}
+#tab-content .editor-field textarea{min-height:82px}
+#tab-content .editor-field small{font-size:10px;line-height:1.5}
+#tab-content .cms-image-preview{max-width:100%;width:auto;max-height:155px;object-fit:contain;background:#eef3f8;border-radius:9px;padding:3px}
+#tab-content .content-savebar{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:15px 18px;border:1px solid #d9e7f6;border-radius:14px;background:#f7fbff;box-shadow:0 8px 24px #12395c12}
+#tab-content .content-savebar strong{display:block;color:#173e68;font-size:13px}
+#tab-content .content-savebar small{display:block;color:#74849a;font-size:11px;margin-top:3px}
+#tab-content #saveSiteContent{min-width:240px}
+@media(max-width:850px){#tab-content .content-page-hero{padding:27px;min-height:190px}#tab-content .content-hero-art{width:145px;flex-basis:145px}#tab-content .site-page-grid{grid-template-columns:1fr}}
+@media(max-width:600px){#tab-content .content-page-hero{padding:24px 20px;min-height:0}#tab-content .content-hero-art{display:none}#tab-content .content-hero-actions{gap:12px}#tab-content .content-workspace{padding:16px}#tab-content .content-tools{grid-template-columns:1fr;padding:12px}#tab-content .content-savebar{position:static;align-items:stretch;flex-direction:column}#tab-content #saveSiteContent{width:100%;min-width:0}}
+
 </style></head><body><header class="top"><div><h1>Administrator · Lapas Kelas IIA Ngaseman</h1><p>Kelola berita, foto, dan status publikasi portal.</p></div></header><main class="wrap"><div id="notice" class="status">Memeriksa konfigurasi…</div>
 <section id="loginPanel" class="panel login hidden"><h2>Masuk Admin</h2><p class="muted">Gunakan akun petugas yang telah didaftarkan oleh administrator Firebase.</p><form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn" type="submit">Masuk ke CMS</button></form></section>
 <section id="appPanel" class="hidden">
@@ -65,13 +164,29 @@
         <div class="panel news-list-panel"><div class="row between"><div><h2>Daftar Berita</h2><p class="muted">Kelola berita yang sudah dibuat oleh seluruh petugas admin.</p></div><div class="row"><button class="btn gold" id="importSeedNews" type="button">＋ Impor Berita Terverifikasi</button><button class="btn light" id="refresh">Muat Ulang</button></div></div><div class="field"><input id="newsSearch" type="search" placeholder="Cari judul atau kategori berita…"></div><div id="newsList" class="muted">Memuat daftar berita…</div></div>
       </section>
       <section class="tab-view" id="tab-content">
-        <div class="page-intro"><div><span class="eyebrow">PENGELOLAAN HALAMAN</span><h2>Konten Website</h2><p>Perbarui informasi yang ditampilkan pada halaman publik.</p></div></div>
-        <div class="panel" id="siteEditorPanel">
-  <div class="row between"><div><h3 style="margin:0 0 5px;color:var(--navy)">Petunjuk pengeditan</h3><p class="muted">Pilih halaman di bawah, lalu ubah teks, foto, atau tautan yang ingin diperbarui. Perubahan disimpan ke Firebase.</p></div><button class="btn light" id="loadSiteContent" type="button">Muat Ulang Konten</button></div>
-  <div class="editor-toolbar"><div><strong>Cara mengubah konten</strong><p>Buka nama halaman untuk melihat bagian yang dapat diedit. Isi kolom yang diperlukan, lalu tekan “Simpan Semua Perubahan Website”. Gunakan pencarian untuk menemukan teks tertentu.</p></div><input id="siteEditorSearch" type="search" placeholder="Cari teks atau bagian website…" aria-label="Cari bagian konten website"></div>
-  <div id="siteEditorStatus" class="status">Memuat struktur konten website…</div>
-  <form id="siteContentForm"><div id="siteContentFields"></div><div class="row" style="margin-top:18px"><button class="btn gold" id="saveSiteContent" type="submit">Simpan Semua Perubahan Website</button></div></form>
-</div>
+        <div class="content-page-hero">
+          <div class="content-hero-copy">
+            <span class="eyebrow">PENGELOLAAN WEBSITE</span>
+            <h2>Konten Website</h2>
+            <p>Kelola informasi dan publikasi Lapas Kelas IIA Ngaseman.</p>
+            <div class="content-hero-actions">
+              <span class="content-live"><i></i> Editor halaman website</span>
+              <button class="btn light" id="loadSiteContent" type="button">↻ Muat Ulang Konten</button>
+            </div>
+          </div>
+          <div class="content-hero-art" aria-hidden="true"><div class="art-window"><div class="art-window-top"><i></i><i></i><i></i></div><div class="art-window-body"><b></b><span></span><span></span><div class="art-window-image"></div></div></div><div class="art-bubble">✎</div></div>
+        </div>
+        <div class="content-workspace">
+          <div class="content-section-heading"><div><span class="eyebrow">EDITOR HALAMAN</span><h3>Pilih bagian website yang ingin diubah</h3><p>Susunan editor mengikuti halaman pada website utama. Buka salah satu halaman, ubah isinya, lalu simpan perubahan.</p></div></div>
+          <div class="content-tools">
+            <div class="content-tip"><span class="tip-icon">✦</span><div><strong>Pengeditan lebih mudah</strong><p>Gunakan pencarian untuk menemukan judul, deskripsi, foto, atau tautan. Pratinjau foto akan muncul saat URL dapat diakses.</p></div></div>
+            <input id="siteEditorSearch" type="search" placeholder="Cari konten, foto, atau bagian halaman…" aria-label="Cari bagian konten website">
+          </div>
+          <div id="siteEditorStatus" class="status">Memuat struktur konten website…</div>
+          <form id="siteContentForm"><div id="siteContentFields" class="site-page-grid"></div>
+            <div class="content-savebar"><div><strong>Perubahan website</strong><small>Simpan setelah selesai mengedit satu atau beberapa halaman.</small></div><button class="btn gold" id="saveSiteContent" type="submit">Simpan Semua Perubahan Website</button></div>
+          </form>
+        </div>
       </section>
     </div>
   </div>
@@ -273,7 +388,18 @@ function addEditorField(container,label,value,key,type='text',hint=''){
   if(type!=='textarea')control.type='text';
   control.value=value||'';control.dataset.cmsKey=key;control.dataset.cmsType=key.slice(0,2)==='im'?'image':key.slice(0,2)==='ln'?'link':'text';
   wrap.append(control);
-  if(hint){const small=document.createElement('small');small.textContent=hint;wrap.append(small);}
+  if(key.startsWith('im_')){
+    const preview=document.createElement('img');preview.className='cms-image-preview'+(value?'':' hidden');
+    preview.alt='Pratinjau foto website';if(value)preview.src=value;
+    preview.onerror=()=>preview.classList.add('hidden');
+    preview.onload=()=>preview.classList.remove('hidden');
+    control.addEventListener('change',()=>{const url=control.value.trim();if(!url){preview.classList.add('hidden');preview.removeAttribute('src');return;}try{preview.src=normalizeImageUrl(url);}catch{preview.classList.add('hidden');}});
+    wrap.append(preview);
+  }else if(key.startsWith('ln_')){
+    const preview=document.createElement('small');preview.className='cms-link-preview';preview.textContent=value||'Belum ada tautan';wrap.append(preview);
+    control.addEventListener('input',()=>preview.textContent=control.value||'Belum ada tautan');
+  }
+  if(hint){const small=document.createElement('small');small.className='field-hint';small.textContent=hint;wrap.append(small);}
   container.append(wrap);
 }
 async function loadSiteEditor(){
@@ -365,6 +491,8 @@ $('siteContentForm').addEventListener('submit',async event=>{
       else if(type==='link')links[key]=control.value.trim();
       else texts[key]=control.value;
     });
+    message('Memeriksa foto website sebelum menyimpan…');
+    await Promise.all(Object.values(images).filter(Boolean).map(url=>verifyImageUrl(url)));
     const updatedContent={schemaVersion:2,texts,images,links,imageAlts,updatedAt:serverTimestamp(),updatedBy:currentUser.uid,updatedByEmail:currentUser.email||''};
     if(legacySiteContent)updatedContent.legacySiteContent=legacySiteContent;
     await setDoc(doc(db,'siteContent','main'),updatedContent);
@@ -473,7 +601,7 @@ function normalizeImageUrl(url){
     if(!id)id=parsed.searchParams.get('id')||'';
     if(!id)throw new Error('ID file Google Drive tidak ditemukan. Gunakan link Bagikan file Google Drive.');
     // File harus disetel ke "Siapa saja yang memiliki link" sebagai Pelihat.
-    return `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1600`;
+    return `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w1600`;
   }
   return clean;
 }
@@ -483,9 +611,20 @@ function previewNewsImage(url){
   try{clean=normalizeImageUrl(url);}catch(error){message(error.message||'URL foto tidak valid.','error');return;}
   if(!clean){$('imagePreview').removeAttribute('src');$('imagePreview').classList.add('hidden');return;}
   $('imageUrlInput').value=clean;
-  $('imagePreview').src=clean;$('imagePreview').classList.remove('hidden');
-  $('imagePreview').onerror=()=>message('Foto tidak dapat dimuat dari sumber tersebut. Coba URL foto lain atau periksa izin hotlink dari situs sumber.','error');
-  $('imagePreview').onload=()=>message('Pratinjau foto berhasil dimuat.','ok');
+  const preview=$('imagePreview');
+  preview.onload=()=>message('Foto valid dan berhasil ditampilkan pada pratinjau.','ok');
+  preview.onerror=()=>message('Foto gagal dimuat. Pastikan file Drive diatur ke “Siapa saja yang memiliki link – Pelihat”, atau gunakan URL gambar langsung yang dapat diakses publik. Foto belum dapat dipastikan tampil di website.','error');
+  preview.src=clean;preview.classList.remove('hidden');
+}
+function verifyImageUrl(url,timeoutMs=15000){
+  return new Promise((resolve,reject)=>{
+    if(!url){resolve(true);return;}
+    const image=new Image();let settled=false;
+    const timer=setTimeout(()=>{if(!settled){settled=true;image.src='';reject(new Error('Pemeriksaan foto melewati batas waktu. Pastikan URL foto dapat diakses publik.'));}},timeoutMs);
+    image.onload=()=>{if(settled)return;settled=true;clearTimeout(timer);resolve(true);};
+    image.onerror=()=>{if(settled)return;settled=true;clearTimeout(timer);reject(new Error('Foto tidak dapat dimuat dari URL tersebut. Periksa izin Google Drive atau gunakan tautan gambar langsung.'));};
+    image.src=url;
+  });
 }
 async function uploadNewsImage(file){
   if(!file||uploadInProgress)return;
@@ -500,8 +639,10 @@ async function uploadNewsImage(file){
     const imageUrl=await new Promise((resolve,reject)=>task.on('state_changed',snapshot=>{const percent=Math.round(snapshot.bytesTransferred/snapshot.totalBytes*100);progress.value=percent;progressLabel.textContent=`Mengunggah foto… ${percent}%`;},reject,async()=>{try{resolve(await getDownloadURL(task.snapshot.ref));}catch(error){reject(error);}}));
     if(pendingImagePath)deleteObject(ref(storage,pendingImagePath)).catch(()=>{});
     pendingImagePath=path;pendingImageUrl=imageUrl;$('imageUrlInput').value=imageUrl;previewNewsImage(imageUrl);
-    if(!$('imageAlt').value.trim())$('imageAlt').value=file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim();
-    progress.value=100;progressLabel.textContent=`Foto siap digunakan · ${formatBytes(blob.size)}`;message('Foto berhasil diunggah dan siap disimpan bersama berita.','ok');
+    try{await verifyImageUrl(imageUrl);}
+    catch(previewError){throw new Error('File sudah terkirim ke penyimpanan, tetapi pratinjau belum dapat dibuka. Silakan muat ulang atau pilih foto lain. '+previewError.message);}
+    if(!$('imageAlt').value.trim())$('imageAlt').value=file.name.replace(/\.[^/.]+$/,'').replace(/[-_]+/g,' ').trim();
+    progress.value=100;progressLabel.textContent=`Foto terunggah dan terverifikasi · ${formatBytes(blob.size)}`;message('Foto berhasil diunggah, diverifikasi, dan siap disimpan bersama berita.','ok');
   }catch(error){console.error('Unggah foto gagal:',error);message('Gagal mengunggah foto: '+firebaseError(error),'error');progressWrap.classList.add('hidden');}
   finally{uploadInProgress=false;choose.disabled=false;$('saveBtn').disabled=false;$('imageFile').value='';}
 }
@@ -537,6 +678,10 @@ $('newsForm').addEventListener('submit',async event=>{
     const id=$('newsId').value;
     const imageUrl=normalizeImageUrl($('imageUrlInput').value.trim());
     $('imageUrlInput').value=imageUrl;
+    if(imageUrl){
+      message('Memeriksa apakah foto benar-benar dapat ditampilkan…');
+      await verifyImageUrl(imageUrl);
+    }
     if(!$('publishedAt').value)throw new Error('Pilih tanggal publikasi terlebih dahulu.');
     const date=new Date($('publishedAt').value+'T12:00:00');
     if(Number.isNaN(date.getTime()))throw new Error('Tanggal publikasi tidak valid.');
